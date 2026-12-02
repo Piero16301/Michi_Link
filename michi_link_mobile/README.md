@@ -70,7 +70,7 @@ lib/
 
 - **Reactive Telemetry (`DatabaseService` / `FirestoreDatabaseRepository`)**: Subscribes directly to Cloud Firestore `collars/{id}` snapshots, `history/` trajectories, and `alerts/` logs without polling.
 - **Local Persistence (`LocalStorageService` / `HiveLocalStorageRepository`)**: Backed by **`hive_ce`** (`^2.24.0`) and **`hive_ce_flutter`** (`^2.6.0`) to persist language, theme mode, Material 3 Expressive seed color, font family, linked collar IDs, and active collar selection offline.
-- **Push Notifications (`NotificationService`)**: Configures `firebase_messaging` and `flutter_local_notifications` across three Android/iOS channels (`michi_critical_channel`, `michi_warning_channel`, `michi_info_channel`) with deep-linking to collar alerts.
+- **Push Notifications (`NotificationService`)**: Configures `firebase_messaging` and `flutter_local_notifications` across three Android/iOS channels (`michi_critical_channel`, `michi_warning_channel`, `michi_info_channel`) with deep linking to collar alerts.
 - **Wear OS Companion Sync (`WearableSyncService`)**: Synchronizes linked collars, active selection, and language to `michi_link_wearos` over Android's Wearable Data Layer (`MethodChannel`) and suppresses duplicate phone notifications when the Wear OS app is active.
 - **Material 3 Expressive UI (`expressive_kit`)**: Dynamic tonal palettes, custom SVG breed avatars (10 breeds) rendered to Google Maps `BitmapDescriptor` markers, and bilingual (`en` / `es`) runtime localization.
 

@@ -39,9 +39,18 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  spell-check:
+    name: "🔍 Spell Check"
+    uses: VeryGoodOpenSource/very_good_workflows/.github/workflows/spell_check.yml@v2
+    with:
+      runs_on: ubuntu-26.04
+      includes: |
+        michi_link_wearos/**/*.md
+      modified_files_only: false
+
   quality:
     name: "💯 Verify Quality Gates"
-    needs: semantic-pull-request
+    needs: [semantic-pull-request, spell-check]
     runs-on: ubuntu-26.04
     permissions:
       contents: read
