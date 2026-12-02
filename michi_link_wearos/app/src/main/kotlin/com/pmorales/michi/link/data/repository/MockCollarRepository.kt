@@ -18,7 +18,12 @@ class MockCollarRepository(
     override fun getCollarsStream(deviceIds: List<String>): Flow<List<CollarModel>> =
         _collarsFlow.asStateFlow()
 
-    override fun updateWatchDeviceSettings(token: String, enabledCollars: List<String>) {
+    override fun updateWatchDeviceSettings(
+        deviceId: String,
+        token: String?,
+        enabledCollars: List<String>,
+        languageCode: String?,
+    ) {
         // No-op en entorno mock
     }
 }

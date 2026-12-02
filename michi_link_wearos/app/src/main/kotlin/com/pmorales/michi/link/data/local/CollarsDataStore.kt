@@ -9,6 +9,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import java.util.UUID
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
     name = "michi_link_wear_prefs",
@@ -43,6 +44,7 @@ class CollarsDataStore(
         val COLLARS_CSV = stringPreferencesKey("collars_csv")
         val SELECTED_COLLAR_ID = stringPreferencesKey("selected_collar_id")
         val LANGUAGE_CODE = stringPreferencesKey("language_code")
+        val DEVICE_ID = stringPreferencesKey("device_id")
     }
 
     val stateFlow: Flow<StoredCollarsState> =
@@ -70,6 +72,18 @@ class CollarsDataStore(
     val languageCodeFlow: Flow<String> = stateFlow.map { it.languageCode }
 
     suspend fun getSnapshot(): StoredCollarsState = stateFlow.first()
+
+    suspend fun getOrCreateDeviceId(): String {
+        val existing = context.dataStore.data.first()[Keys.DEVICE_ID]?.trim()
+        if (!existing.isNullOrEmpty()) {
+            return existing
+        }
+        val newId = UUID.randomUUID().toString()
+        context.dataStore.edit { prefs ->
+            prefs[Keys.DEVICE_ID] = newId
+        }
+        return newId
+    }
 
     /**
      * Updates the full list of collars synced from the mobile app and returns the diff

@@ -9,14 +9,20 @@ import com.google.android.gms.wearable.DataMapItem
 import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.PutDataMapRequest
 import com.google.android.gms.wearable.Wearable
+import com.pmorales.michi.link.config.AppConfig
 import com.pmorales.michi.link.data.local.CollarsDataStore
+import com.pmorales.michi.link.data.remote.FirestoreRepository
 import com.pmorales.michi.link.data.remote.WearNotificationRepository
 import kotlinx.coroutines.tasks.await
 
 class WearDataLayerRepository(
     context: Context,
     private val collarsDataStore: CollarsDataStore = CollarsDataStore(context.applicationContext),
-    private val notificationRepository: WearNotificationRepository = WearNotificationRepository(),
+    private val notificationRepository: WearNotificationRepository =
+        WearNotificationRepository(
+            collarRepository = if (AppConfig.isMock) null else FirestoreRepository(context = context.applicationContext),
+            collarsDataStore = collarsDataStore,
+        ),
 ) {
     private val appContext = context.applicationContext
     private val dataClient by lazy { Wearable.getDataClient(appContext) }

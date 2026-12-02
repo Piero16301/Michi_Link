@@ -81,6 +81,12 @@ class AppCubit extends Cubit<AppState> {
 
   void changeLanguage({required Locale language}) {
     _localStorage.saveLanguage(language: language);
+    if (getIt.isRegistered<DatabaseService>()) {
+      getIt<DatabaseService>().updateDeviceSettings(
+        deviceId: _localStorage.getDeviceId(),
+        language: language,
+      );
+    }
     unawaited(
       WearableSyncService.instance.notifyLanguageChanged(
         languageCode: language.languageCode,

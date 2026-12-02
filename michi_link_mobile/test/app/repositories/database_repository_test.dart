@@ -78,6 +78,7 @@ void main() {
 
       expect(
         () => repo.updateDeviceSettings(
+          deviceId: 'device-uuid-123',
           token: 'token123',
           collarToModify: 'COLLAR_1',
           enabledCollars: ['COLLAR_1'],
@@ -363,9 +364,10 @@ void main() {
       });
 
       group('updateDeviceSettings', () {
-        test('does nothing when token is empty', () {
+        test('does nothing when deviceId is empty', () {
           repo.updateDeviceSettings(
-            token: '',
+            deviceId: '',
+            token: 'valid_token',
             deviceInfo: const AppDeviceInfo(id: 'device-123'),
             collarToModify: 'COLLAR_1',
             enabledCollars: ['COLLAR_1'],
@@ -374,17 +376,31 @@ void main() {
           verifyNever(() => mockFirestore.collection(any()));
         });
 
-        test('sets device info when deviceInfo is provided', () {
+        test('sets device info and token when deviceInfo is provided', () {
           when(() => mockDeviceDocRef.set(any(), any()))
               .thenAnswer((_) async {});
 
           const info = AppDeviceInfo(id: 'device-123');
 
-          repo.updateDeviceSettings(token: 'valid_token', deviceInfo: info);
+          repo.updateDeviceSettings(
+            deviceId: 'device-uuid-123',
+            token: 'valid_token',
+            deviceInfo: info,
+          );
 
           verify(() => mockFirestore.collection('devices')).called(1);
-          verify(() => mockDevicesCollection.doc('valid_token')).called(1);
-          verify(() => mockDeviceDocRef.set(any(), any())).called(1);
+          verify(() => mockDevicesCollection.doc('device-uuid-123')).called(1);
+          verify(
+            () => mockDeviceDocRef.set(
+              any(
+                that: isA<Map<String, dynamic>>()
+                    .having((d) => d['id'], 'id', 'device-uuid-123')
+                    .having((d) => d['fcmFid'], 'fcmFid', 'valid_token')
+                    .having((d) => d['deviceInfo'], 'deviceInfo', isNotNull),
+              ),
+              any(),
+            ),
+          ).called(1);
         });
 
         test(
@@ -394,13 +410,15 @@ void main() {
                 .thenAnswer((_) async {});
 
             repo.updateDeviceSettings(
+              deviceId: 'device-uuid-123',
               token: 'valid_token',
               collarToModify: 'COLLAR_1',
               enabledCollars: ['COLLAR_1', 'COLLAR_2'],
             );
 
-            verify(() => mockFirestore.collection('devices')).called(1);
-            verify(() => mockDevicesCollection.doc('valid_token')).called(1);
+            verify(() => mockFirestore.collection('devices')).called(2);
+            verify(() => mockDevicesCollection.doc('device-uuid-123'))
+                .called(2);
             verify(
               () => mockDeviceDocRef.set(
                 any(
@@ -427,13 +445,14 @@ void main() {
               .thenAnswer((_) async {});
 
           repo.updateDeviceSettings(
+            deviceId: 'device-uuid-123',
             token: 'valid_token',
             collarToModify: 'COLLAR_3',
             enabledCollars: ['COLLAR_1', 'COLLAR_2'],
           );
 
-          verify(() => mockFirestore.collection('devices')).called(1);
-          verify(() => mockDevicesCollection.doc('valid_token')).called(1);
+          verify(() => mockFirestore.collection('devices')).called(2);
+          verify(() => mockDevicesCollection.doc('device-uuid-123')).called(2);
           verify(
             () => mockDeviceDocRef.set(
               any(
@@ -456,12 +475,13 @@ void main() {
               .thenAnswer((_) async {});
 
           repo.updateDeviceSettings(
+            deviceId: 'device-uuid-123',
             token: 'valid_token',
             enabledCollars: ['COLLAR_1', 'COLLAR_2'],
           );
 
-          verify(() => mockFirestore.collection('devices')).called(1);
-          verify(() => mockDevicesCollection.doc('valid_token')).called(1);
+          verify(() => mockFirestore.collection('devices')).called(2);
+          verify(() => mockDevicesCollection.doc('device-uuid-123')).called(2);
           verify(
             () => mockDeviceDocRef.set(
               any(
@@ -484,6 +504,7 @@ void main() {
               .thenAnswer((_) async {});
 
           repo.updateDeviceSettings(
+            deviceId: 'device-uuid-123',
             token: 'valid_token',
             deviceInfo: const AppDeviceInfo(id: 'device-123'),
           );

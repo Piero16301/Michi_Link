@@ -50,7 +50,7 @@ class PlusDeviceInfoRepository implements DeviceInfoRepository {
   AppDeviceInfo get deviceInfo {
     return AppDeviceInfo(
       id: _androidInfo.id,
-      platform: 'wearos',
+      platform: 'android',
       versionRelease: _androidInfo.version.release,
       osBuild: _androidInfo.version.sdkInt,
       securityPatch: _androidInfo.version.securityPatch,

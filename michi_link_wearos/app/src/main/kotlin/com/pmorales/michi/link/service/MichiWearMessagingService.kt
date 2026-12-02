@@ -28,16 +28,27 @@ class MichiWearMessagingService : FirebaseMessagingService() {
     override fun onNewToken(token: String) {
         super.onNewToken(token)
         val collarsStore = CollarsDataStore(applicationContext)
-        val firestoreRepo = FirestoreRepository()
-        val notificationRepo = WearNotificationRepository(collarRepository = firestoreRepo)
+        val firestoreRepo = FirestoreRepository(context = applicationContext)
+        val notificationRepo =
+            WearNotificationRepository(
+                collarRepository = firestoreRepo,
+                collarsDataStore = collarsStore,
+            )
 
         serviceScope.launch {
             val snapshot = collarsStore.getSnapshot()
+            val deviceId = collarsStore.getOrCreateDeviceId()
             firestoreRepo.updateWatchDeviceSettings(
+                deviceId = deviceId,
                 token = token,
                 enabledCollars = snapshot.collars,
+                languageCode = snapshot.languageCode,
             )
-            notificationRepo.syncAllTopics(snapshot.collars)
+            notificationRepo.syncAllTopics(
+                currentCollars = snapshot.collars,
+                deviceId = deviceId,
+                languageCode = snapshot.languageCode,
+            )
         }
     }
 

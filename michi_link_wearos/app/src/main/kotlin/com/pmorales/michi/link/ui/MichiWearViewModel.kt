@@ -45,10 +45,13 @@ class MichiWearViewModel(
         if (AppConfig.isMock) {
             MockCollarRepository()
         } else {
-            FirestoreRepository()
+            FirestoreRepository(context = appContext)
         }
     private val notificationRepository =
-        WearNotificationRepository(collarRepository = if (AppConfig.isMock) null else collarRepository)
+        WearNotificationRepository(
+            collarRepository = if (AppConfig.isMock) null else collarRepository,
+            collarsDataStore = collarsDataStore,
+        )
     private val dataLayerRepository =
         WearDataLayerRepository(
             context = appContext,

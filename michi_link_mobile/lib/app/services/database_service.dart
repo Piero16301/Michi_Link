@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:expressive_kit/expressive_kit.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:michi_link_mobile/app/app.dart';
 
 class DatabaseService {
@@ -48,14 +49,18 @@ class DatabaseService {
   }
 
   void updateDeviceSettings({
-    required String token,
+    required String deviceId,
+    String? token,
     AppDeviceInfo? deviceInfo,
+    Locale? language,
     String? collarToModify,
     List<String>? enabledCollars,
   }) {
     _databaseRepository.updateDeviceSettings(
+      deviceId: deviceId,
       token: token,
       deviceInfo: deviceInfo,
+      language: language,
       collarToModify: collarToModify,
       enabledCollars: enabledCollars,
     );

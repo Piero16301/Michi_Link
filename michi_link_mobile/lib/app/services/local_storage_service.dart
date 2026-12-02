@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:michi_link_mobile/app/app.dart';
+import 'package:uuid/uuid.dart';
 
 class LocalStorageService {
   new({required this._localStorageRepository});
 
   final LocalStorageRepository _localStorageRepository;
+  String? _cachedDeviceId;
 
   Future<void> initialize() async {
     await _localStorageRepository.initialize();
@@ -64,5 +66,25 @@ class LocalStorageService {
 
   Stream<String?> getSelectedCollarIdStream() {
     return _localStorageRepository.getSelectedCollarIdStream();
+  }
+
+  String getDeviceId() {
+    if (_cachedDeviceId != null && _cachedDeviceId!.isNotEmpty) {
+      return _cachedDeviceId!;
+    }
+    final storedId = _localStorageRepository.getDeviceId();
+    if (storedId != null && storedId.isNotEmpty) {
+      _cachedDeviceId = storedId;
+      return storedId;
+    }
+    final newId = const Uuid().v4();
+    _cachedDeviceId = newId;
+    _localStorageRepository.saveDeviceId(deviceId: newId);
+    return newId;
+  }
+
+  void saveDeviceId({required String deviceId}) {
+    _cachedDeviceId = deviceId;
+    _localStorageRepository.saveDeviceId(deviceId: deviceId);
   }
 }

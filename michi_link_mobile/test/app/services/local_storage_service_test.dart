@@ -107,5 +107,41 @@ void main() {
       expect(service.getSelectedCollarIdStream(), emits('COLLAR_1'));
       verify(() => repository.getSelectedCollarIdStream()).called(1);
     });
+
+    test('getDeviceId returns stored id and caches it', () {
+      when(() => repository.getDeviceId()).thenReturn('stored-uuid-123');
+
+      expect(service.getDeviceId(), 'stored-uuid-123');
+      expect(service.getDeviceId(), 'stored-uuid-123');
+
+      verify(() => repository.getDeviceId()).called(1);
+      verifyNever(
+        () => repository.saveDeviceId(deviceId: any(named: 'deviceId')),
+      );
+    });
+
+    test('getDeviceId generates, caches and persists UUID when missing', () {
+      when(() => repository.getDeviceId()).thenReturn(null);
+      when(() => repository.saveDeviceId(deviceId: any(named: 'deviceId')))
+          .thenReturn(null);
+
+      final generated = service.getDeviceId();
+      expect(generated, isNotEmpty);
+      expect(service.getDeviceId(), generated);
+
+      verify(() => repository.getDeviceId()).called(1);
+      verify(() => repository.saveDeviceId(deviceId: generated)).called(1);
+    });
+
+    test('saveDeviceId updates cache and delegates to repository', () {
+      when(() => repository.saveDeviceId(deviceId: 'custom-uuid'))
+          .thenReturn(null);
+
+      service.saveDeviceId(deviceId: 'custom-uuid');
+
+      verify(() => repository.saveDeviceId(deviceId: 'custom-uuid')).called(1);
+      expect(service.getDeviceId(), 'custom-uuid');
+      verifyNever(() => repository.getDeviceId());
+    });
   });
 }

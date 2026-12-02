@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:expressive_kit/expressive_kit.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:michi_link_mobile/app/app.dart';
 
 abstract class DatabaseRepository {
@@ -22,8 +23,10 @@ abstract class DatabaseRepository {
     required DateTime end,
   });
   void updateDeviceSettings({
-    required String token,
+    required String deviceId,
+    String? token,
     AppDeviceInfo? deviceInfo,
+    Locale? language,
     String? collarToModify,
     List<String>? enabledCollars,
   });
@@ -152,8 +155,10 @@ class MockDatabaseRepository implements DatabaseRepository {
 
   @override
   void updateDeviceSettings({
-    required String token,
+    required String deviceId,
+    String? token,
     AppDeviceInfo? deviceInfo,
+    Locale? language,
     String? collarToModify,
     List<String>? enabledCollars,
   }) {}
@@ -239,40 +244,61 @@ class FirestoreDatabaseRepository implements DatabaseRepository {
 
   @override
   void updateDeviceSettings({
-    required String token,
+    required String deviceId,
+    String? token,
     AppDeviceInfo? deviceInfo,
+    Locale? language,
     String? collarToModify,
     List<String>? enabledCollars,
   }) {
-    final trimmedToken = token.trim();
-    if (trimmedToken.isEmpty) return;
+    final trimmedId = deviceId.trim();
+    if (trimmedId.isEmpty) return;
 
+    final trimmedToken = token?.trim();
     final trimmedCollar = collarToModify?.trim();
     final data = <String, dynamic>{
       if (deviceInfo != null) ...{
-        'platform': AppVariables.appOS,
-        'token': trimmedToken,
+        'id': trimmedId,
         'lastOpenAt': FieldValue.serverTimestamp(),
-        'androidInfo': deviceInfo.toJson(),
+        'deviceInfo': deviceInfo.toJson(),
       },
-      if (trimmedCollar != null &&
-          trimmedCollar.isNotEmpty &&
-          enabledCollars != null)
-        'enabledCollars': enabledCollars.contains(trimmedCollar)
-            ? FieldValue.arrayRemove([trimmedCollar])
-            : FieldValue.arrayUnion([trimmedCollar])
-      else if (collarToModify == null &&
-          enabledCollars != null &&
-          enabledCollars.isNotEmpty)
-        'enabledCollars': FieldValue.arrayUnion(enabledCollars),
+      if (trimmedToken != null && trimmedToken.isNotEmpty)
+        'fcmFid': trimmedToken,
+      if (language != null) 'language': language.languageCode,
     };
 
     if (data.isNotEmpty) {
       unawaited(
         _firestore
-            .collection('devices')
-            .doc(trimmedToken)
+            .collection(AppVariables.devicesCollection)
+            .doc(trimmedId)
             .set(data, SetOptions(merge: true)),
+      );
+    }
+
+    if (trimmedCollar != null &&
+        trimmedCollar.isNotEmpty &&
+        enabledCollars != null) {
+      unawaited(
+        _firestore
+            .collection(AppVariables.devicesCollection)
+            .doc(trimmedId)
+            .set({
+              'enabledCollars': enabledCollars.contains(trimmedCollar)
+                  ? FieldValue.arrayRemove([trimmedCollar])
+                  : FieldValue.arrayUnion([trimmedCollar]),
+            }, SetOptions(merge: true)),
+      );
+    } else if (collarToModify == null &&
+        enabledCollars != null &&
+        enabledCollars.isNotEmpty) {
+      unawaited(
+        _firestore
+            .collection(AppVariables.devicesCollection)
+            .doc(trimmedId)
+            .set({
+              'enabledCollars': FieldValue.arrayUnion(enabledCollars),
+            }, SetOptions(merge: true)),
       );
     }
   }

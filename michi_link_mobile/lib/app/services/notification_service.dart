@@ -207,10 +207,13 @@ class NotificationService {
 
       if (isDbAvailable && isDeviceAvailable && isStorageAvailable) {
         final savedCollars = _localStorage?.getCollars() ?? [];
+        final deviceId = _localStorage?.getDeviceId() ?? '';
 
         _db.updateDeviceSettings(
+          deviceId: deviceId,
           token: token,
           deviceInfo: _deviceInfo.deviceInfo,
+          language: _localStorage?.getLanguage(),
           enabledCollars: savedCollars.isNotEmpty ? savedCollars : null,
         );
 

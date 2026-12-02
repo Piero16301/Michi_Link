@@ -26,7 +26,7 @@ if (localPropertiesFile.exists()) {
 
 android {
     namespace = "com.pmorales.michi.link"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

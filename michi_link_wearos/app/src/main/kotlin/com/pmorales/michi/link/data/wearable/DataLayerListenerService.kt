@@ -50,8 +50,16 @@ class DataLayerListenerService : WearableListenerService() {
                 com.pmorales.michi.link.data.local
                     .CollarsDataStore(applicationContext)
             val notificationRepo =
-                com.pmorales.michi.link.data.remote
-                    .WearNotificationRepository()
+                com.pmorales.michi.link.data.remote.WearNotificationRepository(
+                    collarRepository =
+                        if (com.pmorales.michi.link.config.AppConfig.isMock) {
+                            null
+                        } else {
+                            com.pmorales.michi.link.data.remote
+                                .FirestoreRepository(context = applicationContext)
+                        },
+                    collarsDataStore = collarsStore,
+                )
             serviceScope.launch {
                 for (lang in languageEventsCopy) {
                     collarsStore.saveLanguage(lang)

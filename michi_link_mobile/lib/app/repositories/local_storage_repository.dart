@@ -11,6 +11,7 @@ abstract class LocalStorageRepository {
 
   static const kCollars = '__collars__';
   static const kSelectedDeviceId = '__selected_device_id__';
+  static const kDeviceId = '__device_id__';
 
   Future<void> initialize();
   void saveLanguage({required Locale language});
@@ -27,6 +28,8 @@ abstract class LocalStorageRepository {
   void saveSelectedCollarId({String? deviceId});
   String? getSelectedCollarId();
   Stream<String?> getSelectedCollarIdStream();
+  void saveDeviceId({required String deviceId});
+  String? getDeviceId();
 }
 
 class MockLocalStorageRepository implements LocalStorageRepository {
@@ -89,6 +92,14 @@ class MockLocalStorageRepository implements LocalStorageRepository {
   @override
   Stream<String?> getSelectedCollarIdStream() {
     return const Stream.empty();
+  }
+
+  @override
+  void saveDeviceId({required String deviceId}) {}
+
+  @override
+  String? getDeviceId() {
+    return 'mock-device-uuid';
   }
 }
 
@@ -250,5 +261,15 @@ class HiveLocalStorageRepository implements LocalStorageRepository {
     yield* _propertiesBox
         .watch(key: LocalStorageRepository.kSelectedDeviceId)
         .map((_) => getSelectedCollarId());
+  }
+
+  @override
+  void saveDeviceId({required String deviceId}) {
+    _propertiesBox.put(LocalStorageRepository.kDeviceId, deviceId).ignore();
+  }
+
+  @override
+  String? getDeviceId() {
+    return _propertiesBox.get(LocalStorageRepository.kDeviceId);
   }
 }

@@ -44,7 +44,7 @@ class _AppViewState extends State<AppView> {
           },
           localizationsDelegates: const [
             AppLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
             ...ExpressiveLocalizations.localizationsDelegates,
           ],
           supportedLocales: ExpressiveLanguages.supportedLocales,

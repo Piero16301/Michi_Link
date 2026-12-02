@@ -6,5 +6,10 @@ import kotlinx.coroutines.flow.Flow
 interface CollarRepository {
     fun getCollarStream(deviceId: String): Flow<CollarModel?>
     fun getCollarsStream(deviceIds: List<String>): Flow<List<CollarModel>>
-    fun updateWatchDeviceSettings(token: String, enabledCollars: List<String>)
+    fun updateWatchDeviceSettings(
+        deviceId: String,
+        token: String?,
+        enabledCollars: List<String>,
+        languageCode: String? = null,
+    )
 }

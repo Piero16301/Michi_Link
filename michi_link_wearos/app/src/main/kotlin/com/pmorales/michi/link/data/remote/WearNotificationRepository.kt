@@ -3,12 +3,14 @@ package com.pmorales.michi.link.data.remote
 import android.util.Log
 import com.google.firebase.messaging.FirebaseMessaging
 import com.pmorales.michi.link.data.local.CollarSyncDiff
+import com.pmorales.michi.link.data.local.CollarsDataStore
 import com.pmorales.michi.link.data.repository.CollarRepository
 import kotlinx.coroutines.tasks.await
 
 class WearNotificationRepository(
     private val messaging: FirebaseMessaging = FirebaseMessaging.getInstance(),
     private val collarRepository: CollarRepository? = null,
+    private val collarsDataStore: CollarsDataStore? = null,
 ) {
     companion object {
         private const val TAG = "WearNotificationRepo"
@@ -49,7 +51,11 @@ class WearNotificationRepository(
         }
     }
 
-    suspend fun applySyncDiff(diff: CollarSyncDiff) {
+    suspend fun applySyncDiff(
+        diff: CollarSyncDiff,
+        deviceId: String? = null,
+        languageCode: String? = null,
+    ) {
         try {
             messaging.subscribeToTopic(ALL_DEVICES_TOPIC).await()
             messaging.subscribeToTopic(WEAR_OS_TOPIC).await()
@@ -67,22 +73,33 @@ class WearNotificationRepository(
             subscribeToCollarTopic(collarId)
         }
 
-        val token = getToken()
-        if (!token.isNullOrBlank()) {
+        val resolvedDeviceId = deviceId?.trim()?.takeIf { it.isNotEmpty() }
+            ?: collarsDataStore?.getOrCreateDeviceId()
+        if (!resolvedDeviceId.isNullOrBlank()) {
+            val token = getToken()
+            val resolvedLanguage = languageCode ?: collarsDataStore?.getSnapshot()?.languageCode
             collarRepository?.updateWatchDeviceSettings(
+                deviceId = resolvedDeviceId,
                 token = token,
                 enabledCollars = diff.currentCollars,
+                languageCode = resolvedLanguage,
             )
         }
     }
 
-    suspend fun syncAllTopics(currentCollars: List<String>) {
+    suspend fun syncAllTopics(
+        currentCollars: List<String>,
+        deviceId: String? = null,
+        languageCode: String? = null,
+    ) {
         applySyncDiff(
-            CollarSyncDiff(
+            diff = CollarSyncDiff(
                 added = currentCollars,
                 removed = emptyList(),
                 currentCollars = currentCollars,
             ),
+            deviceId = deviceId,
+            languageCode = languageCode,
         )
     }
 }

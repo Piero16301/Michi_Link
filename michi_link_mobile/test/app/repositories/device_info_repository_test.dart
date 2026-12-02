@@ -65,7 +65,7 @@ void main() {
           await repo.initialize();
 
           expect(repo.deviceInfo.id, 'android-device-123');
-          expect(repo.deviceInfo.platform, 'wearos');
+          expect(repo.deviceInfo.platform, 'android');
           expect(repo.deviceInfo.versionRelease, '14');
           expect(repo.deviceInfo.osBuild, 34);
           expect(repo.deviceInfo.securityPatch, '2026-10-01');

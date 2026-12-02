@@ -115,14 +115,13 @@ class CollarsCubit extends Cubit<CollarsState> {
   }
 
   void _syncDeviceSettings(String deviceId, List<String> enabledCollars) {
-    final token = _notificationService?.token;
-    if (token != null && token.isNotEmpty) {
-      _databaseService.updateDeviceSettings(
-        token: token,
-        collarToModify: deviceId,
-        enabledCollars: enabledCollars,
-      );
-    }
+    final uuid = _localStorage.getDeviceId();
+    _databaseService.updateDeviceSettings(
+      deviceId: uuid,
+      token: _notificationService?.token,
+      collarToModify: deviceId,
+      enabledCollars: enabledCollars,
+    );
   }
 
   @override

@@ -89,10 +89,14 @@ void main() {
         () => mockDeviceInfo.deviceInfo,
       ).thenReturn(const AppDeviceInfo(id: 'mock-id', isPhysicalDevice: true));
       when(() => mockStorage.getCollars()).thenReturn([]);
+      when(() => mockStorage.getDeviceId()).thenReturn('mock-uuid');
       when(
         () => mockDb.updateDeviceSettings(
+          deviceId: any(named: 'deviceId'),
           token: any(named: 'token'),
           deviceInfo: any(named: 'deviceInfo'),
+          language: any(named: 'language'),
+          enabledCollars: any(named: 'enabledCollars'),
         ),
       ).thenReturn(null);
 
@@ -163,8 +167,10 @@ void main() {
           .called(1);
       verify(
         () => mockDb.updateDeviceSettings(
+          deviceId: 'mock-uuid',
           token: 'token-123',
           deviceInfo: any(named: 'deviceInfo'),
+          language: any(named: 'language'),
         ),
       ).called(1);
       verify(() => mockPerf.startTrace('notification_service_initialization'))
@@ -196,8 +202,10 @@ void main() {
 
       verify(
         () => mockDb.updateDeviceSettings(
+          deviceId: 'mock-uuid',
           token: 'new-token-456',
           deviceInfo: any(named: 'deviceInfo'),
+          language: any(named: 'language'),
         ),
       ).called(1);
 
@@ -233,8 +241,10 @@ void main() {
 
         verifyNever(
           () => mockDb.updateDeviceSettings(
+            deviceId: any(named: 'deviceId'),
             token: any(named: 'token'),
             deviceInfo: any(named: 'deviceInfo'),
+            language: any(named: 'language'),
           ),
         );
       },
@@ -245,8 +255,10 @@ void main() {
 
       verifyNever(
         () => mockDb.updateDeviceSettings(
+          deviceId: any(named: 'deviceId'),
           token: any(named: 'token'),
           deviceInfo: any(named: 'deviceInfo'),
+          language: any(named: 'language'),
         ),
       );
     });
@@ -274,8 +286,10 @@ void main() {
 
         verifyNever(
           () => mockDb.updateDeviceSettings(
+            deviceId: any(named: 'deviceId'),
             token: any(named: 'token'),
             deviceInfo: any(named: 'deviceInfo'),
+            language: any(named: 'language'),
           ),
         );
       },
@@ -285,8 +299,10 @@ void main() {
       final exception = Exception('Sync error');
       when(
         () => mockDb.updateDeviceSettings(
+          deviceId: any(named: 'deviceId'),
           token: any(named: 'token'),
           deviceInfo: any(named: 'deviceInfo'),
+          language: any(named: 'language'),
         ),
       ).thenThrow(exception);
 
@@ -490,8 +506,10 @@ void main() {
 
       verify(
         () => mockDb.updateDeviceSettings(
+          deviceId: 'mock-uuid',
           token: 'token-getit',
           deviceInfo: any(named: 'deviceInfo'),
+          language: any(named: 'language'),
         ),
       ).called(1);
       verify(() => mockPerf.startTrace('device_sync_duration')).called(1);
@@ -500,8 +518,10 @@ void main() {
       final syncException = Exception('getIt sync crash');
       when(
         () => mockDb.updateDeviceSettings(
+          deviceId: any(named: 'deviceId'),
           token: any(named: 'token'),
           deviceInfo: any(named: 'deviceInfo'),
+          language: any(named: 'language'),
         ),
       ).thenThrow(syncException);
 
@@ -587,8 +607,10 @@ void main() {
       verify(() => mockRepo.subscribeToTopic('col_2')).called(1);
       verify(
         () => mockDb.updateDeviceSettings(
+          deviceId: 'mock-uuid',
           token: 'token-123',
           deviceInfo: any(named: 'deviceInfo'),
+          language: any(named: 'language'),
           enabledCollars: ['col_1', 'col_2'],
         ),
       ).called(1);

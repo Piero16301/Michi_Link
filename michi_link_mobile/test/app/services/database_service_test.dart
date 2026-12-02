@@ -122,6 +122,7 @@ void main() {
     test('updateDeviceSettings delegates to repository', () {
       when(
         () => repository.updateDeviceSettings(
+          deviceId: 'device-uuid-123',
           token: 'token123',
           collarToModify: 'COLLAR_1',
           enabledCollars: ['COLLAR_1'],
@@ -129,6 +130,7 @@ void main() {
       ).thenReturn(null);
 
       service.updateDeviceSettings(
+        deviceId: 'device-uuid-123',
         token: 'token123',
         collarToModify: 'COLLAR_1',
         enabledCollars: ['COLLAR_1'],
@@ -136,6 +138,7 @@ void main() {
 
       verify(
         () => repository.updateDeviceSettings(
+          deviceId: 'device-uuid-123',
           token: 'token123',
           collarToModify: 'COLLAR_1',
           enabledCollars: ['COLLAR_1'],

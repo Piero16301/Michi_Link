@@ -34,6 +34,7 @@ class AppVariables {
       r'^(?=.{2,}$)[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ]+(?: [a-zA-ZáéíóúÁÉÍÓÚñÑüÜ]+)*$';
 
   static const String appOS = 'ANDROID';
+  static const String devicesCollection = 'devices';
   static const String allDevicesTopic = 'all-devices';
   static const String androidTopic = 'platform-android';
 

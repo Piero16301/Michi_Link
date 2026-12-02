@@ -35,8 +35,10 @@ void main() {
           enabled: any(named: 'enabled'),
         ),
       ).thenAnswer((_) async {});
+      when(() => localStorage.getDeviceId()).thenReturn('mock-uuid');
       when(
         () => databaseService.updateDeviceSettings(
+          deviceId: any(named: 'deviceId'),
           token: any(named: 'token'),
           collarToModify: any(named: 'collarToModify'),
           enabledCollars: any(named: 'enabledCollars'),
@@ -128,6 +130,7 @@ void main() {
         ).called(1);
         verify(
           () => databaseService.updateDeviceSettings(
+            deviceId: 'mock-uuid',
             token: 'mock_token',
             collarToModify: 'NEW_COLLAR',
             enabledCollars: [],
@@ -159,6 +162,7 @@ void main() {
         ).called(1);
         verify(
           () => databaseService.updateDeviceSettings(
+            deviceId: 'mock-uuid',
             token: 'mock_token',
             collarToModify: 'COLLAR_2',
             enabledCollars: ['COLLAR_1'],
@@ -234,6 +238,7 @@ void main() {
         ).called(1);
         verify(
           () => databaseService.updateDeviceSettings(
+            deviceId: 'mock-uuid',
             token: 'mock_token',
             collarToModify: 'COLLAR_1',
             enabledCollars: ['COLLAR_1', 'COLLAR_2'],
@@ -264,6 +269,7 @@ void main() {
           ).called(1);
           verify(
             () => databaseService.updateDeviceSettings(
+              deviceId: 'mock-uuid',
               token: 'mock_token',
               collarToModify: 'COLLAR_1',
               enabledCollars: ['COLLAR_1'],
@@ -302,6 +308,7 @@ void main() {
           ).called(1);
           verify(
             () => databaseService.updateDeviceSettings(
+              deviceId: 'mock-uuid',
               token: 'mock_token',
               collarToModify: 'COLLAR_1',
               enabledCollars: ['COLLAR_1', 'COLLAR_2'],
