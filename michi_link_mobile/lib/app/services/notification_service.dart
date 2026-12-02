@@ -175,6 +175,10 @@ class NotificationService {
           unawaited(syncDeviceAndTopics(newToken));
         }
       });
+
+      WearableSyncService.instance.ensureInitialized(
+        localStorage: _localStorage,
+      );
     } on Exception catch (e, stackTrace) {
       _crash?.recordError(
         e,

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Michi Link</string>
+    <string name="no_collar_title">No pets</string>
+    <string name="no_collar_description">You must add at least one pet from the mobile app to view it on your watch.</string>
+    <string name="pets_list_title">My Pets</string>
+    <string name="pets_empty_title">No paired pets</string>
+    <string name="pets_empty_subtitle">Add a collar from the mobile app to sync it with your watch</string>
+    <string name="status_online">Online</string>
+    <string name="status_offline">Offline</string>
+    <string name="safe_zone_radius">Safe zone: %1$d m</string>
+    <string name="distance_from_base">%1$d m from home</string>
+    <string name="center_on_cat">Center on pet</string>
+    <string name="open_pets_list">My Pets</string>
+    <string name="base_station_title">Base station</string>
+    <string name="sync_from_phone">Sync with phone</string>
+    <string name="cat_breed_default">Default</string>
+    <string name="cat_breed_european_orange_white">European Shorthair</string>
+    <string name="cat_breed_persian">Persian</string>
+    <string name="cat_breed_siamese">Siamese</string>
+    <string name="cat_breed_maine_coon">Maine Coon</string>
+    <string name="cat_breed_ragdoll">Ragdoll</string>
+    <string name="cat_breed_british_shorthair">British Shorthair</string>
+    <string name="cat_breed_bengal">Bengal</string>
+    <string name="cat_breed_russian_blue">Russian Blue</string>
+    <string name="cat_breed_sphynx">Sphynx</string>
+    <string name="channel_critical_name">Critical Collar Alerts</string>
+    <string name="channel_critical_desc">Geofence breach and critical battery notifications</string>
+    <string name="channel_warning_name">Collar Warnings</string>
+    <string name="channel_warning_desc">Low battery, weak signal and GPS loss warnings</string>
+    <string name="channel_info_name">Collar Information</string>
+    <string name="channel_info_desc">Informational status and reconnection notifications</string>
+</resources>

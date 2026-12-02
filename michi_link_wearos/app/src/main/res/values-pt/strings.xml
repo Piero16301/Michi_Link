@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Michi Link</string>
+    <string name="no_collar_title">Nenhum pet</string>
+    <string name="no_collar_description">Você deve adicionar pelo menos um pet pelo aplicativo móvel para visualizá-lo no relógio.</string>
+    <string name="pets_list_title">Meus Pets</string>
+    <string name="pets_empty_title">Nenhum pet vinculado</string>
+    <string name="pets_empty_subtitle">Adicione uma coleira pelo app móvel para sincronizar com o relógio</string>
+    <string name="status_online">Online</string>
+    <string name="status_offline">Offline</string>
+    <string name="safe_zone_radius">Zona segura: %1$d m</string>
+    <string name="distance_from_base">%1$d m de casa</string>
+    <string name="center_on_cat">Centralizar no pet</string>
+    <string name="open_pets_list">Meus Pets</string>
+    <string name="base_station_title">Estação base</string>
+    <string name="sync_from_phone">Sincronizar com o telefone</string>
+    <string name="cat_breed_default">Padrão</string>
+    <string name="cat_breed_european_orange_white">Europeu de Pelo Curto</string>
+    <string name="cat_breed_persian">Persa</string>
+    <string name="cat_breed_siamese">Siamês</string>
+    <string name="cat_breed_maine_coon">Maine Coon</string>
+    <string name="cat_breed_ragdoll">Ragdoll</string>
+    <string name="cat_breed_british_shorthair">Pelo Curto Britânico</string>
+    <string name="cat_breed_bengal">Bengal</string>
+    <string name="cat_breed_russian_blue">Azul Russo</string>
+    <string name="cat_breed_sphynx">Sphynx</string>
+    <string name="channel_critical_name">Alertas Críticos de Coleiras</string>
+    <string name="channel_critical_desc">Notificações de cerca virtual e bateria crítica</string>
+    <string name="channel_warning_name">Avisos de Coleiras</string>
+    <string name="channel_warning_desc">Avisos de bateria fraca, sinal fraco e perda de GPS</string>
+    <string name="channel_info_name">Informações de Coleiras</string>
+    <string name="channel_info_desc">Notificações informativas de status e reconexão</string>
+</resources>

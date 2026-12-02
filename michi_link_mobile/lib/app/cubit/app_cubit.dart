@@ -59,19 +59,33 @@ class AppCubit extends Cubit<AppState> {
       _localStorage.saveFontFamily(fontFamily: fontFamily);
     }
 
+    final selectedId = _localStorage.getSelectedCollarId();
+    unawaited(
+      WearableSyncService.instance.syncCollars(
+        collars: _localStorage.getCollars(),
+        selectedCollarId: selectedId,
+        languageCode: language.languageCode,
+      ),
+    );
+
     emit(
       state.copyWith(
         language: language,
         theme: theme,
         baseColor: baseColor,
         fontFamily: fontFamily,
-        selectedCollarId: _localStorage.getSelectedCollarId(),
+        selectedCollarId: selectedId,
       ),
     );
   }
 
   void changeLanguage({required Locale language}) {
     _localStorage.saveLanguage(language: language);
+    unawaited(
+      WearableSyncService.instance.notifyLanguageChanged(
+        languageCode: language.languageCode,
+      ),
+    );
     getIt<AnalyticsService>().logEvent(
       name: 'change_language',
       parameters: {'language': language.languageCode},
@@ -112,6 +126,11 @@ class AppCubit extends Cubit<AppState> {
 
   void changeSelectedCollarId({String? deviceId}) {
     _localStorage.saveSelectedCollarId(deviceId: deviceId);
+    unawaited(
+      WearableSyncService.instance.notifyCollarSelected(
+        selectedCollarId: deviceId,
+      ),
+    );
   }
 
   @override

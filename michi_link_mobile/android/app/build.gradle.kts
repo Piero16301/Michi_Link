@@ -112,4 +112,5 @@ flutter {
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
     implementation("org.jetbrains.kotlin:kotlin-stdlib:2.2.20")
+    implementation("com.google.android.gms:play-services-wearable:20.0.1")
 }

@@ -43,28 +43,29 @@ constexpr uint8_t GPS_UART_RX_PIN =
     39; // P1.07: GPS -> nRF (debe coincidir con PIN_SERIAL2_RX)
 
 // Ventanas de adquisición GNSS
-constexpr uint32_t GPS_BOOT_TIMEOUT_MS = 90000; // Cold start inicial
+constexpr uint32_t GPS_BOOT_TIMEOUT_MS = 120000; // Cold start inicial (120 s para interiores)
 constexpr uint32_t GPS_BOOT_SETTLE_MS =
-    30000; // Rastreo extra tras 1er fix (más efemérides)
-// Ventana normal: sale en cuanto hay fix. Con señal débil (interiores/urbano)
-// la readquisición tras 60 s de standby puede tardar más, ampliamos a 35 s.
-constexpr uint32_t GPS_WINDOW_MS = 35000;
+    30000; // Rastreo extra tras 1er fix (descarga completa de efemérides)
+constexpr uint32_t GPS_RECOVERY_SETTLE_MS =
+    25000; // Asentamiento tras recuperar fix luego de una racha de fallos
+// Ventana normal: sale en cuanto hay fix. En interiores a 120 s de intervalo,
+// una trama completa (30 s) + enganche débil requiere hasta ~42 s.
+constexpr uint32_t GPS_WINDOW_MS = 42000;
 constexpr uint32_t GPS_REFRESH_WINDOW_MS =
     90000; // Ventana larga para recuperar efemérides
 constexpr uint32_t GPS_PROBE_WINDOW_MS =
-    5000; // Ventana muy corta (5s) para comprobar si salimos al exterior
-          // durante el backoff
+    20000; // Ventana de sondeo (20 s) durante backoff: suficiente para hot/warm
+           // start en interiores (mediana ~12 s, p75 ~16 s) ahorrando >50%
 constexpr uint8_t GPS_MISSES_BEFORE_REFRESH =
     2; // Fallos seguidos antes de ventana larga
 constexpr uint16_t GPS_REFRESH_COOLDOWN_MIN =
-    5; // Ciclos mínimos entre ventanas largas
+    3; // Ciclos mínimos entre ventanas largas (6 min a 120 s)
 constexpr uint16_t GPS_REFRESH_COOLDOWN_MAX =
-    60; // Backoff máximo en interiores (hasta 60 minutos para no drenar
-        // batería)
+    12; // Backoff máximo en interiores (24 min a 120 s)
 constexpr uint16_t GPS_EPH_MAINT_CYCLES =
-    90; // Mantenimiento cada ~3 h a 120 s (efemérides duran ~4 h)
+    45; // Mantenimiento cada ~1.5 h (45 ciclos totales a 120 s)
 constexpr uint32_t GPS_EPH_MAINT_EXTRA_MS =
-    45000; // 45 s extra para asegurar descarga completa
+    35000; // 35 s extra (>1 trama de 30 s) para refrescar satélites ascendentes
 constexpr float GPS_MAX_HDOP =
     10.0f; // Umbral relajado para aceptar fixes en interiores
 

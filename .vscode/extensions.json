@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "dart-code.dart-code",
+    "dart-code.flutter",
+    "felixangelov.bloc",
+    "adelphes.android-dev-ext",
+    "vscjava.vscode-gradle",
+    "fwcd.kotlin"
+  ]
+}

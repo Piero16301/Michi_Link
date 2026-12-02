@@ -1,0 +1,3 @@
+-keep class com.pmorales.michi.link.data.model.** { *; }
+-keep class com.caverock.androidsvg.** { *; }
+-dontwarn com.caverock.androidsvg.**

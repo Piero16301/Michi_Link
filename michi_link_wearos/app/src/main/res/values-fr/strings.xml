@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Michi Link</string>
+    <string name="no_collar_title">Aucun animal</string>
+    <string name="no_collar_description">Vous devez ajouter au moins un animal depuis l\'application mobile pour le voir sur la montre.</string>
+    <string name="pets_list_title">Mes Animaux</string>
+    <string name="pets_empty_title">Aucun animal associé</string>
+    <string name="pets_empty_subtitle">Ajoutez un collier depuis l\'application mobile pour le synchroniser avec la montre</string>
+    <string name="status_online">En ligne</string>
+    <string name="status_offline">Hors ligne</string>
+    <string name="safe_zone_radius">Zone de sécurité : %1$d m</string>
+    <string name="distance_from_base">%1$d m de la maison</string>
+    <string name="center_on_cat">Centrer sur l\'animal</string>
+    <string name="open_pets_list">Mes Animaux</string>
+    <string name="base_station_title">Station de base</string>
+    <string name="sync_from_phone">Synchroniser avec le téléphone</string>
+    <string name="cat_breed_default">Par défaut</string>
+    <string name="cat_breed_european_orange_white">Européen à poil court</string>
+    <string name="cat_breed_persian">Persan</string>
+    <string name="cat_breed_siamese">Siamois</string>
+    <string name="cat_breed_maine_coon">Maine Coon</string>
+    <string name="cat_breed_ragdoll">Ragdoll</string>
+    <string name="cat_breed_british_shorthair">British Shorthair</string>
+    <string name="cat_breed_bengal">Bengal</string>
+    <string name="cat_breed_russian_blue">Bleu russe</string>
+    <string name="cat_breed_sphynx">Sphynx</string>
+    <string name="channel_critical_name">Alertes critiques de collier</string>
+    <string name="channel_critical_desc">Notifications de géorepérage et de batterie critique</string>
+    <string name="channel_warning_name">Avertissements de collier</string>
+    <string name="channel_warning_desc">Avertissements de batterie faible, signal faible et perte GPS</string>
+    <string name="channel_info_name">Informations de collier</string>
+    <string name="channel_info_desc">Notifications informatives d\'état et de reconnexion</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Michi Link</string>
+    <string name="no_collar_title">Nessun animale</string>
+    <string name="no_collar_description">Devi aggiungere almeno un animale dall\'app mobile per vederlo sull\'orologio.</string>
+    <string name="pets_list_title">I Miei Animali</string>
+    <string name="pets_empty_title">Nessun animale associato</string>
+    <string name="pets_empty_subtitle">Aggiungi un collare dall\'app mobile per sincronizzarlo con l\'orologio</string>
+    <string name="status_online">Online</string>
+    <string name="status_offline">Offline</string>
+    <string name="safe_zone_radius">Zona sicura: %1$d m</string>
+    <string name="distance_from_base">%1$d m da casa</string>
+    <string name="center_on_cat">Centra sull\'animale</string>
+    <string name="open_pets_list">I Miei Animali</string>
+    <string name="base_station_title">Stazione base</string>
+    <string name="sync_from_phone">Sincronizza con lo smartphone</string>
+    <string name="cat_breed_default">Predefinito</string>
+    <string name="cat_breed_european_orange_white">Europeo a pelo corto</string>
+    <string name="cat_breed_persian">Persiano</string>
+    <string name="cat_breed_siamese">Siamese</string>
+    <string name="cat_breed_maine_coon">Maine Coon</string>
+    <string name="cat_breed_ragdoll">Ragdoll</string>
+    <string name="cat_breed_british_shorthair">British Shorthair</string>
+    <string name="cat_breed_bengal">Bengala</string>
+    <string name="cat_breed_russian_blue">Blu di Russia</string>
+    <string name="cat_breed_sphynx">Sphynx</string>
+    <string name="channel_critical_name">Avvisi critici per collari</string>
+    <string name="channel_critical_desc">Notifiche di recinto virtuale e batteria critica</string>
+    <string name="channel_warning_name">Avvisi di collari</string>
+    <string name="channel_warning_desc">Avvisi di batteria scarica, segnale debole e perdita di GPS</string>
+    <string name="channel_info_name">Informazioni sui collari</string>
+    <string name="channel_info_desc">Notifiche informative sullo stato e sulla riconnessione</string>
+</resources>

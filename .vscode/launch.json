@@ -1,0 +1,53 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Mobile: Launch Debug (Flutter)",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "michi_link_mobile",
+      "program": "michi_link_mobile/lib/main.dart",
+      "args": [
+        "--flavor",
+        "production",
+        "--target",
+        "lib/main.dart"
+      ]
+    },
+    {
+      "name": "Mobile: Launch Profile (Flutter)",
+      "request": "launch",
+      "type": "dart",
+      "flutterMode": "profile",
+      "cwd": "michi_link_mobile",
+      "program": "michi_link_mobile/lib/main.dart",
+      "args": [
+        "--flavor",
+        "production",
+        "--target",
+        "lib/main.dart"
+      ]
+    },
+    {
+      "name": "Wear OS: Run App (Install & Launch)",
+      "type": "node-terminal",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/michi_link_wearos",
+      "command": "./gradlew installDebug && adb shell am start -n com.pmorales.michi.link/com.pmorales.michi.link.MainActivity"
+    },
+    {
+      "name": "Wear OS: Install Debug APK",
+      "type": "node-terminal",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/michi_link_wearos",
+      "command": "./gradlew installDebug"
+    },
+    {
+      "name": "Wear OS: Launch Installed App (ADB)",
+      "type": "node-terminal",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/michi_link_wearos",
+      "command": "adb shell am start -n com.pmorales.michi.link/com.pmorales.michi.link.MainActivity"
+    }
+  ]
+}

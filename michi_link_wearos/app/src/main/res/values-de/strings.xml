@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Michi Link</string>
+    <string name="no_collar_title">Keine Haustiere</string>
+    <string name="no_collar_description">Du musst mindestens ein Haustier in der mobilen App hinzufügen, um es auf der Uhr anzuzeigen.</string>
+    <string name="pets_list_title">Meine Haustiere</string>
+    <string name="pets_empty_title">Keine verknüpften Haustiere</string>
+    <string name="pets_empty_subtitle">Füge ein Halsband in der mobilen App hinzu, um es mit der Uhr zu synchronisieren</string>
+    <string name="status_online">Online</string>
+    <string name="status_offline">Offline</string>
+    <string name="safe_zone_radius">Sicherheitszone: %1$d m</string>
+    <string name="distance_from_base">%1$d m von zu Hause</string>
+    <string name="center_on_cat">Auf Haustier zentrieren</string>
+    <string name="open_pets_list">Meine Haustiere</string>
+    <string name="base_station_title">Basisstation</string>
+    <string name="sync_from_phone">Mit Smartphone synchronisieren</string>
+    <string name="cat_breed_default">Standard</string>
+    <string name="cat_breed_european_orange_white">Europäisch Kurzhaar</string>
+    <string name="cat_breed_persian">Perser</string>
+    <string name="cat_breed_siamese">Siamesisch</string>
+    <string name="cat_breed_maine_coon">Maine Coon</string>
+    <string name="cat_breed_ragdoll">Ragdoll</string>
+    <string name="cat_breed_british_shorthair">Britisch Kurzhaar</string>
+    <string name="cat_breed_bengal">Bengalkatze</string>
+    <string name="cat_breed_russian_blue">Russisch Blau</string>
+    <string name="cat_breed_sphynx">Sphynx</string>
+    <string name="channel_critical_name">Kritische Halsband-Warnungen</string>
+    <string name="channel_critical_desc">Geofence- und Akku-Warnungen</string>
+    <string name="channel_warning_name">Halsband-Warnungen</string>
+    <string name="channel_warning_desc">Warnungen bei schwachem Akku, schwachem Signal oder GPS-Verlust</string>
+    <string name="channel_info_name">Halsband-Informationen</string>
+    <string name="channel_info_desc">Status- und Wiederverbindungsbenachrichtigungen</string>
+</resources>

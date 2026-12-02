@@ -1,0 +1,104 @@
+name: Michi Link Wear OS - Prod
+# CI workflow for Michi Link Wear OS application.
+# This workflow checks the commit author, runs semantic checks,
+# executes tests, and promotes the application in the Play Store
+# on the 'main' branch from beta to production track.
+
+concurrency:
+  group: wearos-prod-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'michi_link_wearos/**'
+      - '.github/workflows/wearos-prod.yaml'
+
+jobs:
+  check-commit-type:
+    name: "🔍 Check Commit Type"
+    runs-on: ubuntu-26.04
+    outputs:
+      is_dev_merge: ${{ steps.check_commit.outputs.is_dev_merge }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Check if commit is merge from dev
+        id: check_commit
+        run: |
+          COMMIT_MSG=$(git log -1 --pretty=format:'%s')
+          echo "Commit message: $COMMIT_MSG"
+          if [[ "$COMMIT_MSG" == "Merge pull request"* && "$COMMIT_MSG" == *"dev"* ]] || [[ "$COMMIT_MSG" == *"Merge branch 'dev'"* ]]; then
+            echo "is_dev_merge=true" >> $GITHUB_OUTPUT
+            echo "Commit is a merge from dev branch, continuing with workflow"
+          else
+            echo "is_dev_merge=false" >> $GITHUB_OUTPUT
+            echo "Commit is not a merge from dev branch, skipping workflow"
+          fi
+
+  semantic-pull-request:
+    name: "📝 Semantic"
+    runs-on: ubuntu-26.04
+    permissions:
+      pull-requests: read
+      contents: read
+    steps:
+      - name: 🤖 Ensure Commit is Semantic
+        if: github.event_name == 'pull_request'
+        uses: amannn/action-semantic-pull-request@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  quality:
+    name: "💯 Verify Quality Gates"
+    needs: semantic-pull-request
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    defaults:
+      run:
+        working-directory: michi_link_wearos
+    steps:
+      - name: 📚 Git Checkout
+        uses: actions/checkout@v7
+
+      - name: ☕ Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: 🐘 Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: 🧪 Run Unit Tests
+        run: ./gradlew testDebugUnitTest
+
+  promote:
+    name: "📈 Promote to Production"
+    needs: [check-commit-type, quality]
+    if: needs.check-commit-type.outputs.is_dev_merge == 'true'
+    runs-on: ubuntu-26.04
+    env:
+      APP_PACKAGE_NAME: com.pmorales.michi.link
+      SERVICE_ACCOUNT_PATH: service-account.json
+    steps:
+      - name: 📚 Git Checkout
+        uses: actions/checkout@v7
+
+      - name: 🔑 Decode Service Account
+        run: echo "${{ secrets.ANDROID_RELEASE_SERVICE_ACCOUNT }}" | base64 --decode > ${{ env.SERVICE_ACCOUNT_PATH }}
+
+      - name: 🚀 Promote to Production
+        uses: kevin-david/promote-play-release@v1.2.0
+        with:
+          service-account-json-file: ${{ env.SERVICE_ACCOUNT_PATH }}
+          package-name: ${{ env.APP_PACKAGE_NAME }}
+          from-track: 'wear:beta'
+          to-track: 'wear:production'

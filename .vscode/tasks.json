@@ -1,0 +1,90 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Wear OS: Install Debug",
+      "type": "shell",
+      "command": "./gradlew installDebug",
+      "options": {
+        "cwd": "${workspaceFolder}/michi_link_wearos"
+      },
+      "windows": {
+        "command": ".\\gradlew.bat installDebug"
+      },
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Wear OS: Launch App (ADB)",
+      "type": "shell",
+      "command": "adb shell am start -n com.pmorales.michi.link/com.pmorales.michi.link.MainActivity",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Wear OS: Run App (Install & Launch)",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Wear OS: Install Debug",
+        "Wear OS: Launch App (ADB)"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Wear OS: Assemble Debug APK",
+      "type": "shell",
+      "command": "./gradlew assembleDebug",
+      "options": {
+        "cwd": "${workspaceFolder}/michi_link_wearos"
+      },
+      "windows": {
+        "command": ".\\gradlew.bat assembleDebug"
+      },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Wear OS: Run Unit Tests",
+      "type": "shell",
+      "command": "./gradlew testDebugUnitTest",
+      "options": {
+        "cwd": "${workspaceFolder}/michi_link_wearos"
+      },
+      "windows": {
+        "command": ".\\gradlew.bat testDebugUnitTest"
+      },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Mobile: Flutter Pub Get",
+      "type": "shell",
+      "command": "flutter pub get",
+      "options": {
+        "cwd": "${workspaceFolder}/michi_link_mobile"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Mobile: Run Unit Tests",
+      "type": "shell",
+      "command": "flutter test",
+      "options": {
+        "cwd": "${workspaceFolder}/michi_link_mobile"
+      },
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

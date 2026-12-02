@@ -46,11 +46,20 @@ class CollarsCubit extends Cubit<CollarsState> {
 
     final isFirstCollar = state.collars.isEmpty;
     final currentCollars = state.collars;
-    _localStorage.saveCollars(collars: [...currentCollars, deviceId]);
+    final updatedCollars = [...currentCollars, deviceId];
+    _localStorage.saveCollars(collars: updatedCollars);
 
     if (isFirstCollar) {
       _localStorage.saveSelectedCollarId(deviceId: deviceId);
     }
+
+    unawaited(
+      WearableSyncService.instance.notifyCollarAdded(
+        deviceId: deviceId,
+        collars: updatedCollars,
+        selectedCollarId: isFirstCollar ? deviceId : null,
+      ),
+    );
 
     unawaited(
       _notificationService?.toggleCollarTopic(
@@ -78,12 +87,22 @@ class CollarsCubit extends Cubit<CollarsState> {
     _localStorage.saveCollars(collars: updatedList);
 
     final selectedCollarId = _localStorage.getSelectedCollarId();
+    var effectiveSelected = selectedCollarId;
     if (selectedCollarId == deviceId) {
       final nextSelectedCollarId = updatedList.isNotEmpty
           ? updatedList.first
           : null;
+      effectiveSelected = nextSelectedCollarId;
       _localStorage.saveSelectedCollarId(deviceId: nextSelectedCollarId);
     }
+
+    unawaited(
+      WearableSyncService.instance.notifyCollarRemoved(
+        deviceId: deviceId,
+        collars: updatedList,
+        selectedCollarId: effectiveSelected,
+      ),
+    );
 
     unawaited(
       _notificationService?.toggleCollarTopic(

@@ -34,6 +34,7 @@ static const char *CASIC_GNSS_GPS_BDS_GLO = "$PCAS04,7*1E\r\n";
 static uint32_t lastTtffMs = 0;
 
 static bool gpsUartOn = false;
+static bool hasSettledEphemeris = false;
 static uint8_t gpsMissStreak = 0;
 static uint16_t cyclesSinceRefresh = 0xFFFF;
 static uint16_t refreshCooldown = GPS_REFRESH_COOLDOWN_MIN;
@@ -209,6 +210,7 @@ void setup() {
   // 5. Cold start inicial + asentamiento para bajar efemérides de más satélites
   if (gpsWaitFreshFix(GPS_BOOT_TIMEOUT_MS)) {
     gpsFeedFor(GPS_BOOT_SETTLE_MS);
+    hasSettledEphemeris = true;
   }
 
   // Poner el GPS en standby conservando efemérides en SRAM
@@ -216,7 +218,7 @@ void setup() {
 }
 
 // ========================================================
-// CICLO PRINCIPAL (60 SEGUNDOS)
+// CICLO PRINCIPAL (120 SEGUNDOS)
 // ========================================================
 
 void loop() {
@@ -232,18 +234,24 @@ void loop() {
     lowBatCount = 0;
   }
 
-  // 2. Ventana GPS adaptativa (normal / larga para recuperar efemérides / corta de sondeo)
+  // Contabilizar tiempo real (en ciclos) desde el último mantenimiento de efemérides
+  if (cyclesSinceMaint < 0xFFFF) {
+    cyclesSinceMaint++;
+  }
+
+  // 2. Ventana GPS adaptativa (normal / larga para recuperar efemérides / sondeo en backoff)
   uint32_t window = GPS_WINDOW_MS;
   bool refreshing = false;
-  
+
   if (gpsMissStreak >= GPS_MISSES_BEFORE_REFRESH) {
     if (cyclesSinceRefresh >= refreshCooldown) {
       window = GPS_REFRESH_WINDOW_MS;
       refreshing = true;
       cyclesSinceRefresh = 0;
     } else {
-      window = GPS_PROBE_WINDOW_MS; // En estado de backoff, solo asomamos la cabeza 5s
-      if (cyclesSinceRefresh < 0xFFFF) cyclesSinceRefresh++;
+      window = GPS_PROBE_WINDOW_MS; // Ventana de sondeo (20 s) durante backoff
+      if (cyclesSinceRefresh < 0xFFFF)
+        cyclesSinceRefresh++;
     }
   } else if (cyclesSinceRefresh < 0xFFFF) {
     cyclesSinceRefresh++;
@@ -254,18 +262,33 @@ void loop() {
   bool gotFreshFix = gpsWaitFreshFix(window);
 
   if (gotFreshFix) {
-    gpsMissStreak = 0;
-    refreshCooldown = GPS_REFRESH_COOLDOWN_MIN;
-    // Mantenimiento de efemérides: cada ~2 h, 30 s extra con cielo visible
-    if (++cyclesSinceMaint >= GPS_EPH_MAINT_CYCLES) {
+    uint8_t currentSats = (uint8_t)(gps.satellites.value() & GPS_FLAG_SATS_MASK);
+    if (!hasSettledEphemeris) {
+      // Primer fix desde el encendido (si setup() se agotó en interiores):
+      // asentar 30 s para descargar efemérides de toda la constelación visible.
+      gpsFeedFor(GPS_BOOT_SETTLE_MS);
+      hasSettledEphemeris = true;
+      cyclesSinceMaint = 0;
+    } else if (cyclesSinceMaint >= GPS_EPH_MAINT_CYCLES) {
+      // Mantenimiento periódico (~1.5 h): 35 s extra para satélites ascendentes
       gpsFeedFor(GPS_EPH_MAINT_EXTRA_MS);
       cyclesSinceMaint = 0;
+    } else if (refreshing || gpsMissStreak >= GPS_MISSES_BEFORE_REFRESH ||
+               (currentSats <= 4 && cyclesSinceMaint >= 15)) {
+      // Recuperación tras racha de fallos o constelación al límite (<=4 sats):
+      // mantener 25 s encendido para no cortar la descarga de efemérides a mitad de trama.
+      gpsFeedFor(GPS_RECOVERY_SETTLE_MS);
+      cyclesSinceMaint = 0;
     }
+    gpsMissStreak = 0;
+    refreshCooldown = GPS_REFRESH_COOLDOWN_MIN;
+    cyclesSinceRefresh = 0xFFFF;
   } else {
     if (gpsMissStreak < 255)
       gpsMissStreak++;
-    // Backoff en interiores: no quemar 40 s cada 10 min si no hay cielo
-    if (refreshing && refreshCooldown < GPS_REFRESH_COOLDOWN_MAX) {
+    // Duplicar cooldown solo a partir del segundo refresco largo fallido consecutivo
+    if (refreshing && gpsMissStreak > (GPS_MISSES_BEFORE_REFRESH + 1) &&
+        refreshCooldown < GPS_REFRESH_COOLDOWN_MAX) {
       refreshCooldown *= 2;
       if (refreshCooldown > GPS_REFRESH_COOLDOWN_MAX) {
         refreshCooldown = GPS_REFRESH_COOLDOWN_MAX;
