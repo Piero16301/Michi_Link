@@ -34,7 +34,7 @@ import kotlin.math.sin
  * - Floating black capsule pill (`Color.Black`, alpha 0.94) along an arc concentric with the circular watch display.
  * - Tight, snug margins matching Google Maps (only ~18dp radial thickness, ~2dp top inset, and ~9.5dp side padding).
  * - Text rendered along the circular arc with each glyph individually positioned and tilted along the radial tangent,
- *   guaranteeing crisp readability, exact letter spacing, and zero glyph overlapping or Skia path truncation.
+ *   guaranteeing crisp readability, and zero glyph overlapping or Skia path truncation.
  */
 @Composable
 fun CurvedClockPill(
