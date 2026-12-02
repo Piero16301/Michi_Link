@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:michi_link_mobile/app/app.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockAppCubit extends Mock implements AppCubit {}
+class MockAppCubit extends Mock implements AppCubit;
 
 void main() {
   group('AppView', () {

@@ -9,7 +9,7 @@ import 'package:michi_link_mobile/home/home.dart';
 import 'package:michi_link_mobile/l10n/l10n.dart';
 
 class HomeContentView extends StatelessWidget {
-  const HomeContentView({required this.deviceId, super.key});
+  const new({required this.deviceId, super.key});
 
   final String deviceId;
 
@@ -189,7 +189,7 @@ class HomeContentView extends StatelessWidget {
 }
 
 class _HomeTimeAgoText extends StatefulWidget {
-  const _HomeTimeAgoText({required this.lastSeen});
+  const new({required this.lastSeen});
 
   final DateTime lastSeen;
 

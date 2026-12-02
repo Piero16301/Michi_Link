@@ -4,7 +4,7 @@ import 'package:expressive_kit/expressive_kit.dart';
 import 'package:michi_link_mobile/app/app.dart';
 
 class DeviceInfoService {
-  DeviceInfoService({required this._deviceInfoRepository});
+  new({required this._deviceInfoRepository});
 
   final DeviceInfoRepository _deviceInfoRepository;
 

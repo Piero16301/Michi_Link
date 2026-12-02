@@ -1,7 +1,7 @@
 part of 'history_cubit.dart';
 
 class HistoryState extends Equatable {
-  const HistoryState({
+  const new({
     this.deviceId = '',
     this.selectedDate,
     this.startHour = 0,

@@ -5,7 +5,7 @@ import 'package:michi_link_mobile/app/app.dart';
 import 'package:michi_link_mobile/l10n/l10n.dart';
 
 class RouteSummaryFloatingBadge extends StatelessWidget {
-  const RouteSummaryFloatingBadge({
+  const new({
     required this.count,
     this.startTime,
     this.endTime,
@@ -88,11 +88,7 @@ class RouteSummaryFloatingBadge extends StatelessWidget {
 }
 
 class SelectedRecordFloatingCard extends StatelessWidget {
-  const SelectedRecordFloatingCard({
-    required this.record,
-    required this.onClose,
-    super.key,
-  });
+  const new({required this.record, required this.onClose, super.key});
 
   final HistoryRecord record;
   final VoidCallback onClose;
@@ -271,7 +267,7 @@ class SelectedRecordFloatingCard extends StatelessWidget {
 }
 
 class _AttributePill extends StatelessWidget {
-  const _AttributePill({
+  const new({
     required this.icon,
     required this.text,
     required this.colorScheme,

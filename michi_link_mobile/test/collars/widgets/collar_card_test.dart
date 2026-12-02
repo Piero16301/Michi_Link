@@ -10,9 +10,9 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/pump_app.dart';
 
-class MockDatabaseService extends Mock implements DatabaseService {}
+class MockDatabaseService extends Mock implements DatabaseService;
 
-class MockAppCubit extends MockCubit<AppState> implements AppCubit {}
+class MockAppCubit extends MockCubit<AppState> implements AppCubit;
 
 void main() {
   group('CollarCard', () {
@@ -39,7 +39,7 @@ void main() {
     tearDown(() async {
       await streamController.close();
       if (getIt.isRegistered<DatabaseService>()) {
-        getIt.unregister<DatabaseService>();
+        await getIt.unregister<DatabaseService>();
       }
     });
 

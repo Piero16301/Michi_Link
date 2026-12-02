@@ -6,11 +6,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:michi_link_mobile/app/app.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockFirebaseMessaging extends Mock implements FirebaseMessaging {}
+class MockFirebaseMessaging extends Mock implements FirebaseMessaging;
 
-class MockNotificationSettings extends Mock implements NotificationSettings {}
+class MockNotificationSettings extends Mock implements NotificationSettings;
 
-class MockCrashService extends Mock implements CrashService {}
+class MockCrashService extends Mock implements CrashService;
 
 void main() {
   setUpAll(() {
@@ -49,21 +49,16 @@ void main() {
           crashService: mockCrash,
         );
 
-        when(
-          () => mockMessaging.onRegistered,
-        ).thenAnswer((_) => const Stream.empty());
-        when(
-          () => mockMessaging.onTokenRefresh,
-        ).thenAnswer((_) => const Stream.empty());
-        when(
-          () => mockMessaging.getToken(),
-        ).thenAnswer((_) async => 'fcm-token-123');
-        when(
-          () => mockMessaging.requestPermission(),
-        ).thenAnswer((_) async => mockSettings);
-        when(
-          () => mockSettings.authorizationStatus,
-        ).thenReturn(AuthorizationStatus.authorized);
+        when(() => mockMessaging.onRegistered)
+            .thenAnswer((_) => const Stream.empty());
+        when(() => mockMessaging.onTokenRefresh)
+            .thenAnswer((_) => const Stream.empty());
+        when(() => mockMessaging.getToken())
+            .thenAnswer((_) async => 'fcm-token-123');
+        when(() => mockMessaging.requestPermission())
+            .thenAnswer((_) async => mockSettings);
+        when(() => mockSettings.authorizationStatus)
+            .thenReturn(AuthorizationStatus.authorized);
         when(() => mockMessaging.register()).thenAnswer((_) async {});
         when(
           () => mockCrash.recordError(
@@ -83,9 +78,8 @@ void main() {
       test(
         'initialize listens to token and calls requestPermission and register',
         () async {
-          when(
-            () => mockMessaging.getToken(),
-          ).thenAnswer((_) async => 'fcm-token-123');
+          when(() => mockMessaging.getToken())
+              .thenAnswer((_) async => 'fcm-token-123');
 
           await repo.initialize();
 
@@ -98,9 +92,8 @@ void main() {
 
       test('initialize updates token when onTokenRefresh emits', () async {
         when(() => mockMessaging.getToken()).thenAnswer((_) async => null);
-        when(
-          () => mockMessaging.onTokenRefresh,
-        ).thenAnswer((_) => Stream.value('refreshed-token'));
+        when(() => mockMessaging.onTokenRefresh)
+            .thenAnswer((_) => Stream.value('refreshed-token'));
 
         await repo.initialize();
 
@@ -147,9 +140,8 @@ void main() {
         expect(repo.onMessage, isA<Stream<RemoteMessage>>());
         expect(repo.onMessageOpenedApp, isA<Stream<RemoteMessage>>());
 
-        when(
-          () => mockMessaging.getInitialMessage(),
-        ).thenAnswer((_) async => null);
+        when(() => mockMessaging.getInitialMessage())
+            .thenAnswer((_) async => null);
         expect(await repo.getInitialMessage(), isNull);
         verify(() => mockMessaging.getInitialMessage()).called(1);
       });
@@ -165,17 +157,15 @@ void main() {
       );
 
       test('subscribeToTopic delegates and records error on failure', () async {
-        when(
-          () => mockMessaging.subscribeToTopic('topic_1'),
-        ).thenAnswer((_) async {});
+        when(() => mockMessaging.subscribeToTopic('topic_1'))
+            .thenAnswer((_) async {});
 
         await repo.subscribeToTopic('topic_1');
         verify(() => mockMessaging.subscribeToTopic('topic_1')).called(1);
 
         final exception = Exception('Subscribe failed');
-        when(
-          () => mockMessaging.subscribeToTopic('topic_error'),
-        ).thenThrow(exception);
+        when(() => mockMessaging.subscribeToTopic('topic_error'))
+            .thenThrow(exception);
 
         await repo.subscribeToTopic('topic_error');
         verify(
@@ -190,17 +180,15 @@ void main() {
       test(
         'unsubscribeFromTopic delegates and records error on failure',
         () async {
-          when(
-            () => mockMessaging.unsubscribeFromTopic('topic_1'),
-          ).thenAnswer((_) async {});
+          when(() => mockMessaging.unsubscribeFromTopic('topic_1'))
+              .thenAnswer((_) async {});
 
           await repo.unsubscribeFromTopic('topic_1');
           verify(() => mockMessaging.unsubscribeFromTopic('topic_1')).called(1);
 
           final exception = Exception('Unsubscribe failed');
-          when(
-            () => mockMessaging.unsubscribeFromTopic('topic_error'),
-          ).thenThrow(exception);
+          when(() => mockMessaging.unsubscribeFromTopic('topic_error'))
+              .thenThrow(exception);
 
           await repo.unsubscribeFromTopic('topic_error');
           verify(
@@ -221,9 +209,8 @@ void main() {
           );
 
           final exception = Exception('FCM Error');
-          when(
-            () => mockMessaging.subscribeToTopic('test_topic'),
-          ).thenThrow(exception);
+          when(() => mockMessaging.subscribeToTopic('test_topic'))
+              .thenThrow(exception);
 
           expect(
             () => repoNoCrash.subscribeToTopic('test_topic'),

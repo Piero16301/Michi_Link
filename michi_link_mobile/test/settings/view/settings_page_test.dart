@@ -8,7 +8,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../helpers/pump_app.dart';
 
-class MockAppCubit extends MockCubit<AppState> implements AppCubit {}
+class MockAppCubit extends MockCubit<AppState> implements AppCubit;
 
 void main() {
   group('SettingsPage', () {
@@ -25,9 +25,8 @@ void main() {
 
       appCubit = MockAppCubit();
       when(() => appCubit.state).thenReturn(const AppState());
-      when(
-        () => appCubit.stream,
-      ).thenAnswer((_) => Stream.value(const AppState()));
+      when(() => appCubit.stream)
+          .thenAnswer((_) => Stream.value(const AppState()));
     });
 
     testWidgets('renders SettingsView', (tester) async {

@@ -11,7 +11,7 @@ import 'package:michi_link_mobile/home/home.dart';
 import 'package:michi_link_mobile/l10n/l10n.dart';
 
 class HistoryMapView extends StatefulWidget {
-  const HistoryMapView({
+  const new({
     required this.records,
     this.selectedRecord,
     this.onRecordSelected,

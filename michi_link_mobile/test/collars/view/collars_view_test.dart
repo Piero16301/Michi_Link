@@ -7,10 +7,9 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/pump_app.dart';
 
-class MockAppCubit extends MockCubit<AppState> implements AppCubit {}
+class MockAppCubit extends MockCubit<AppState> implements AppCubit;
 
-class MockCollarsCubit extends MockCubit<CollarsState>
-    implements CollarsCubit {}
+class MockCollarsCubit extends MockCubit<CollarsState> implements CollarsCubit;
 
 void main() {
   group('CollarsView', () {
@@ -25,13 +24,11 @@ void main() {
       appCubit = MockAppCubit();
       collarsCubit = MockCollarsCubit();
       when(() => appCubit.state).thenReturn(const AppState());
-      when(
-        () => appCubit.stream,
-      ).thenAnswer((_) => Stream.value(const AppState()));
+      when(() => appCubit.stream)
+          .thenAnswer((_) => Stream.value(const AppState()));
       when(() => collarsCubit.state).thenReturn(const CollarsState());
-      when(
-        () => collarsCubit.stream,
-      ).thenAnswer((_) => Stream.value(const CollarsState()));
+      when(() => collarsCubit.stream)
+          .thenAnswer((_) => Stream.value(const CollarsState()));
     });
 
     testWidgets('renders empty state when there are no collars', (

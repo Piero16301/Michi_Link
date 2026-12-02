@@ -9,11 +9,7 @@ import 'package:michi_link_mobile/app/app.dart';
 import 'package:michi_link_mobile/l10n/l10n.dart';
 
 class SuccessCollarCard extends StatelessWidget {
-  const SuccessCollarCard({
-    required this.collar,
-    required this.onEdit,
-    super.key,
-  });
+  const new({required this.collar, required this.onEdit, super.key});
 
   final CollarModel collar;
   final VoidCallback onEdit;

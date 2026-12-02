@@ -50,10 +50,8 @@ class MockNotificationRepository implements NotificationRepository {
 }
 
 class FirebaseNotificationRepository implements NotificationRepository {
-  FirebaseNotificationRepository({
-    FirebaseMessaging? messaging,
-    this._crashService,
-  }) : _messaging = messaging ?? FirebaseMessaging.instance;
+  new({FirebaseMessaging? messaging, this._crashService})
+    : _messaging = messaging ?? FirebaseMessaging.instance;
 
   final FirebaseMessaging _messaging;
   final CrashService? _crashService;

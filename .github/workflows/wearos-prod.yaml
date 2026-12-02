@@ -13,7 +13,16 @@ on:
     branches:
       - main
     paths:
-      - 'michi_link_wearos/**'
+      - 'michi_link_wearos/app/src/main/**'
+      - 'michi_link_wearos/app/build.gradle.kts'
+      - 'michi_link_wearos/app/google-services.json'
+      - 'michi_link_wearos/app/proguard-rules.pro'
+      - 'michi_link_wearos/build.gradle.kts'
+      - 'michi_link_wearos/settings.gradle.kts'
+      - 'michi_link_wearos/gradle.properties'
+      - 'michi_link_wearos/gradle/**'
+      - 'michi_link_wearos/gradlew'
+      - 'michi_link_wearos/whatsnew/**'
       - '.github/workflows/wearos-prod.yaml'
 
 jobs:

@@ -3,7 +3,7 @@ import 'package:shimmer/shimmer.dart';
 
 /// Shimmer placeholder for a notification card while loading
 class LoadingNotificationCard extends StatelessWidget {
-  const LoadingNotificationCard({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

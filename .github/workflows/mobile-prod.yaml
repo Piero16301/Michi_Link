@@ -13,7 +13,14 @@ on:
     branches:
       - main
     paths:
-      - 'michi_link_mobile/**'
+      - 'michi_link_mobile/lib/**'
+      - 'michi_link_mobile/assets/**'
+      - 'michi_link_mobile/android/**'
+      - 'michi_link_mobile/ios/**'
+      - 'michi_link_mobile/whatsnew/**'
+      - 'michi_link_mobile/pubspec.yaml'
+      - 'michi_link_mobile/l10n.yaml'
+      - 'michi_link_mobile/firebase.json'
       - '.github/workflows/mobile-prod.yaml'
 
 jobs:

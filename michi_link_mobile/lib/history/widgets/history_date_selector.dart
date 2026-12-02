@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:michi_link_mobile/l10n/l10n.dart';
 
 class HistoryDateSelector extends StatelessWidget {
-  const HistoryDateSelector({
+  const new({
     required this.selectedDate,
     required this.onPrevious,
     required this.onNext,

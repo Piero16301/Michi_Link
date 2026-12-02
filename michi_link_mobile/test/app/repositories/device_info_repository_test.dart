@@ -4,11 +4,11 @@ import 'package:michi_link_mobile/app/app.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-class MockDeviceInfoPlugin extends Mock implements DeviceInfoPlugin {}
+class MockDeviceInfoPlugin extends Mock implements DeviceInfoPlugin;
 
-class MockAndroidDeviceInfo extends Mock implements AndroidDeviceInfo {}
+class MockAndroidDeviceInfo extends Mock implements AndroidDeviceInfo;
 
-class MockAndroidBuildVersion extends Mock implements AndroidBuildVersion {}
+class MockAndroidBuildVersion extends Mock implements AndroidBuildVersion;
 
 void main() {
   group('DeviceInfoRepository', () {
@@ -55,26 +55,29 @@ void main() {
           when(() => androidInfo.isLowRamDevice).thenReturn(false);
           when(() => androidInfo.isPhysicalDevice).thenReturn(true);
           when(() => androidInfo.hardware).thenReturn('tensor-g4');
+          when(() => androidInfo.supportedAbis).thenReturn(['arm64-v8a']);
           when(() => androidInfo.physicalRamSize).thenReturn(12000000000);
           when(() => androidInfo.availableRamSize).thenReturn(8000000000);
 
-          when(
-            () => mockPlugin.androidInfo,
-          ).thenAnswer((_) async => androidInfo);
+          when(() => mockPlugin.androidInfo)
+              .thenAnswer((_) async => androidInfo);
 
           await repo.initialize();
 
           expect(repo.deviceInfo.id, 'android-device-123');
+          expect(repo.deviceInfo.platform, 'wearos');
           expect(repo.deviceInfo.versionRelease, '14');
-          expect(repo.deviceInfo.sdkInt, 34);
+          expect(repo.deviceInfo.osBuild, 34);
           expect(repo.deviceInfo.securityPatch, '2026-10-01');
           expect(repo.deviceInfo.model, 'Pixel 9');
           expect(repo.deviceInfo.brand, 'Google');
           expect(repo.deviceInfo.isLowRamDevice, isFalse);
           expect(repo.deviceInfo.isPhysicalDevice, isTrue);
+          expect(repo.deviceInfo.architecture, 'arm64-v8a');
           expect(repo.deviceInfo.processor, 'tensor-g4');
-          expect(repo.deviceInfo.physicalRamSize, 12000000000);
-          expect(repo.deviceInfo.availableRamSize, 8000000000);
+          expect(repo.deviceInfo.cpuCores, isPositive);
+          expect(repo.deviceInfo.physicalRamMb, 12000000000);
+          expect(repo.deviceInfo.availableRamMb, 8000000000);
 
           expect(repo.packageInfo.appName, 'Michi Link Test');
           expect(repo.packageInfo.version, '2.0.0');

@@ -7,8 +7,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/pump_app.dart';
 
-class MockCollarsCubit extends MockCubit<CollarsState>
-    implements CollarsCubit {}
+class MockCollarsCubit extends MockCubit<CollarsState> implements CollarsCubit;
 
 void main() {
   group('AddCollarBottomSheet', () {

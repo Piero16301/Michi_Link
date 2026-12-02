@@ -12,7 +12,7 @@ import 'package:michi_link_mobile/app/models/collar_status.dart';
 /// {@endtemplate}
 class CollarModel extends Equatable {
   /// {@macro collar_model}
-  const CollarModel({
+  const new({
     required this.deviceId,
     required this.name,
     required this.isOnline,
@@ -32,7 +32,7 @@ class CollarModel extends Equatable {
   });
 
   /// Creates an instance of [CollarModel] from a [Map]
-  factory CollarModel.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return CollarModel(
       deviceId: json['device_id'] as String? ?? '',
       name: json['name'] as String? ?? '',

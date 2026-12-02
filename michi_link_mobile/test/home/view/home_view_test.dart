@@ -7,7 +7,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/helpers.dart';
 
-class MockAppCubit extends MockCubit<AppState> implements AppCubit {}
+class MockAppCubit extends MockCubit<AppState> implements AppCubit;
 
 void main() {
   group('HomeView', () {
@@ -20,9 +20,8 @@ void main() {
     setUp(() {
       appCubit = MockAppCubit();
       when(() => appCubit.state).thenReturn(const AppState());
-      when(
-        () => appCubit.stream,
-      ).thenAnswer((_) => Stream.value(const AppState()));
+      when(() => appCubit.stream)
+          .thenAnswer((_) => Stream.value(const AppState()));
     });
 
     testWidgets('renders HomeNoCollarView when selectedCollarId is null', (
@@ -39,9 +38,8 @@ void main() {
     testWidgets('renders HomeContentView when selectedCollarId is present', (
       tester,
     ) async {
-      when(
-        () => appCubit.state,
-      ).thenReturn(const AppState(selectedCollarId: 'COLLAR_1'));
+      when(() => appCubit.state)
+          .thenReturn(const AppState(selectedCollarId: 'COLLAR_1'));
       when(() => appCubit.stream).thenAnswer(
         (_) => Stream.value(const AppState(selectedCollarId: 'COLLAR_1')),
       );

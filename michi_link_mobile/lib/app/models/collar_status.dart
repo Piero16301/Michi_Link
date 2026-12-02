@@ -5,7 +5,7 @@ import 'package:equatable/equatable.dart';
 /// {@endtemplate}
 class CollarStatus extends Equatable {
   /// {@macro collar_status}
-  const CollarStatus({
+  const new({
     required this.batteryPct,
     required this.batteryV,
     required this.gpsFix,
@@ -13,7 +13,7 @@ class CollarStatus extends Equatable {
   });
 
   /// Creates an instance of [CollarStatus] from a [Map]
-  factory CollarStatus.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     final rawBattery = (json['battery_pct'] as num?)?.toInt() ?? 0;
     final rawSats = (json['sats'] as num?)?.toInt() ?? 0;
     final rawV = (json['battery_v'] as num?)?.toDouble() ?? 0.0;

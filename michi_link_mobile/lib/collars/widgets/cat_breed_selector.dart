@@ -4,7 +4,7 @@ import 'package:michi_link_mobile/app/app.dart';
 import 'package:michi_link_mobile/l10n/l10n.dart';
 
 class CatBreedSelector extends StatelessWidget {
-  const CatBreedSelector({
+  const new({
     required this.selectedBreed,
     required this.onBreedSelected,
     super.key,

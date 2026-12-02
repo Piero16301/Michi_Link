@@ -1,5 +1,5 @@
 import 'package:expressive_kit/expressive_kit.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:michi_link_mobile/app/app.dart';
 
@@ -93,7 +93,7 @@ class MockLocalStorageRepository implements LocalStorageRepository {
 }
 
 class HiveLocalStorageRepository implements LocalStorageRepository {
-  HiveLocalStorageRepository();
+  new();
 
   static const kSettingsBoxName = '__settings__';
   static const kCollarsBoxName = '__collars__';

@@ -5,7 +5,7 @@ import 'package:michi_link_mobile/app/app.dart';
 part 'history_state.dart';
 
 class HistoryCubit extends Cubit<HistoryState> {
-  HistoryCubit({
+  new({
     required String deviceId,
     DateTime? initialDate,
     double? initialStartHour,

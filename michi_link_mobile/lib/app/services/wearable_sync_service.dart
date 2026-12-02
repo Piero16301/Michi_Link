@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:michi_link_mobile/app/app.dart';
 
 class WearableSyncService {
-  WearableSyncService({MethodChannel? channel})
+  new({MethodChannel? channel})
     : _channel = channel ?? const MethodChannel(channelName);
 
   static const String channelName = 'com.pmorales.michi.link/wearable';

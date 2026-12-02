@@ -8,7 +8,7 @@ import 'package:michi_link_mobile/collars/collars.dart';
 import 'package:michi_link_mobile/l10n/l10n.dart';
 
 class CollarsView extends StatelessWidget {
-  const CollarsView({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

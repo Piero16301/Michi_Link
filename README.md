@@ -1,14 +1,15 @@
 # Michi Link
 
-[![Flutter](https://img.shields.io/badge/Flutter-3.47+-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
-[![Dart](https://img.shields.io/badge/Dart-3.12+-0175C2?logo=dart&logoColor=white)](https://dart.dev)
-[![Go](https://img.shields.io/badge/Go-1.22+-00ADD8?logo=go&logoColor=white)](https://go.dev)
+[![Flutter](https://img.shields.io/badge/Flutter-3.50+-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.14+-0175C2?logo=dart&logoColor=white)](https://dart.dev)
+[![Kotlin](https://img.shields.io/badge/Wear_OS-Kotlin_&_Compose-7F52FF?logo=kotlin&logoColor=white)](https://developer.android.com/wear)
+[![Go](https://img.shields.io/badge/Go-1.27+-00ADD8?logo=go&logoColor=white)](https://go.dev)
 [![ESP32-S3](https://img.shields.io/badge/Hardware-ESP32--S3-E7352C?logo=espressif&logoColor=white)](https://www.espressif.com/)
 [![LoRa](https://img.shields.io/badge/Radio-LoRa_915MHz-FF6600)](https://www.semtech.com/lora)
 [![Firebase](https://img.shields.io/badge/Cloud-Firebase_&_Firestore-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Michi Link** is a comprehensive IoT ecosystem designed for continuous satellite tracking, telemetry monitoring, and safety of domestic pets (specifically cats) in suburban and urban environments. The system combines an ultra-low-power long-range **LoRa P2P (915 MHz)** radio link on the pet's collar, an **ESP32-S3** relay base station connected via WiFi, a **TLS-encrypted MQTT** messaging broker, a high-throughput concurrent **Go** ingestion microservice hosted on Google Cloud Platform (GCP) with a WGS-84 geodesic engine and push notification dispatcher (**FCM**), and a cross-platform mobile client developed in **Flutter** following a Feature-First architecture.
+**Michi Link** is a comprehensive IoT ecosystem designed for continuous satellite tracking, telemetry monitoring, and safety of domestic pets (specifically cats) in suburban and urban environments. The system combines an ultra-low-power long-range **LoRa P2P (915 MHz)** radio link on the pet's collar (`Heltec T114`), an **ESP32-S3** relay base station connected via WiFi, a **TLS-encrypted MQTT** messaging broker, a high-throughput concurrent **Go** ingestion microservice hosted on Google Cloud Platform (GCP) with a WGS-84 geodesic engine and push notification dispatcher (**FCM**), a cross-platform mobile client developed in **Flutter** following a Feature-First architecture, and a native **Wear OS** companion app built with **Jetpack Compose** and **Material 3 Expressive**.
 
 ---
 
@@ -17,7 +18,7 @@
 1. [Global System Architecture](#-global-system-architecture)
    - [Interactive Architecture Diagram](#interactive-architecture-diagram)
    - [Detailed Layer Breakdown](#detailed-layer-breakdown)
-   - [End-to-End System Flow](#end-to-end-system-flow)
+   - [Module Documentation Index](#module-documentation-index)
 2. [Quick Start](#-quick-start)
    - [Prerequisites](#1-prerequisites)
    - [Setup by Component](#2-setup-by-component)
@@ -29,6 +30,8 @@
    - [4. Ingestion and Processing Backend in Go](#4-ingestion-and-processing-backend-in-go)
    - [5. Persistence and Data Model in Cloud Firestore](#5-persistence-and-data-model-in-cloud-firestore)
    - [6. Mobile Application in Flutter](#6-mobile-application-in-flutter)
+   - [7. Wear OS Application (Kotlin & Jetpack Compose)](#7-wear-os-application-kotlin--jetpack-compose)
+   - [8. FCM Notification Testing CLI](#8-fcm-notification-testing-cli)
 5. [Architecture Decision Records (ADRs)](#-architecture-decision-records-adrs)
    - [ADR-001: LoRa P2P Radio Link vs. LoRaWAN Network](#adr-001-lora-p2p-radio-link-vs-lorawan-network)
    - [ADR-002: Compact Over-the-Air Binary Packet Format (23 Bytes)](#adr-002-compact-over-the-air-binary-packet-format-23-bytes)
@@ -91,79 +94,35 @@
   - Severity-based notification channels on Android and iOS: `michi_critical_channel`, `michi_warning_channel`, and `michi_info_channel`.
   - Automatic bilingual message dispatching (Spanish / English) tailored to the collar's stored language preference.
 
-#### 5. 📱 Cross-Platform Mobile Client (Flutter)
+#### 5. 📱 Cross-Platform Mobile & Wear OS Clients
 - **Michi Link Mobile (`michi_link_mobile`)**:
   - Structured using **Feature-First Clean Architecture** with **BLoC / Cubit** for predictable unidirectional state management and **GetIt** for service location.
-  - Styled with **Material 3 Expressive** design system (`expressive_kit`) with user-configurable dynamic seed colors.
+  - Styled with **Material 3 Expressive** design system (`expressive_kit`) with user-configurable dynamic seed colors, and backed locally by **Hive CE** (`hive_ce` / `hive_ce_flutter`).
   - Direct reactive Firestore streams (`snapshots()`) for live telemetry and map updates without polling overhead.
   - **Google Maps SDK**: Custom in-memory canvas rendering dynamic SVG cat avatars across 10 breeds, bounded by interactive geofence radius circles.
+  - **Wearable Data Layer Sync**: Syncs linked collars and language preferences to the companion Wear OS app and delegates FCM notifications when the watch app is active to prevent duplicate alerts.
+- **Michi Link Wear OS (`michi_link_wearos`)**:
+  - Native **Wear OS** application (targeting Android 17 / API 37) built with **Jetpack Compose for Wear OS** and **Material 3 Expressive**.
+  - Connects directly to Cloud Firestore for real-time collar tracking on Google Maps with rotary crown zoom, cat breed SVG markers, and safe-zone perimeters.
+  - Uses the **Wearable Data Layer API** (`DataClient`, `MessageClient`, `CapabilityClient`) to synchronize collars and FCM topic subscriptions with `michi_link_mobile` without notification bridging duplicates.
 
-#### 6. 🚀 CI/CD & Automation
-- **GitHub Actions**:
-  - Automated continuous integration and deployment pipelines (`mobile-beta.yaml`, `mobile-prod.yaml`) executing static analysis, testing, and automated release packaging.
+#### 6. 🚀 CI/CD & Developer Tooling
+- **GitHub Actions**: Automated continuous integration and deployment pipelines (`mobile-beta.yaml`, `mobile-prod.yaml`) executing static analysis, testing, and automated release packaging.
+- **Notification Sender (`notification_sender`)**: Local Node.js CLI tool using Firebase Admin SDK to dispatch test FCM push alerts by topic or device token across all three severity channels.
 
 ---
 
-### End-to-End System Flow
+### Module Documentation Index
 
-```mermaid
-flowchart TB
-    %% IOT / HARDWARE LAYER
-    subgraph IOT ["📡 1. IOT / HARDWARE LAYER"]
-        direction LR
-        subgraph COLLAR ["COLLAR T114 (Pet)"]
-            direction TB
-            C1["Quectel L76K GNSS\n(NMEA readings: Lat, Lon, Alt)"]
-            C2["Nordic nRF52840 MCU\n• Packs 23B Binary Struct\n• Power management & backoff"]
-            C3["Semtech SX1262 LoRa\n(TX 915 MHz, SF7, +22 dBm)"]
-            C1 --> C2 --> C3
-        end
+Each subsystem has its own dedicated English documentation detailing its internal architecture, module organization (with Mermaid diagrams), functions, and commands:
 
-        subgraph BASE ["BASE STATION (Home)"]
-            direction TB
-            B1["Semtech SX1262 LoRa\n(RX 915 MHz, DIO1 Interrupt)"]
-            B2["ESP32-S3 Dual Core\n• Binary unpacking\n• Telemetry enrichment (NTP, RSSI, SNR)\n• SSD1306 128x64 OLED display"]
-            B3["WiFi 802.11 b/g/n Stack\n(Secure TLS Client)"]
-            B1 --> B2 --> B3
-        end
-
-        C3 -->|"LoRa P2P Radio Link\n(~200 m - 1 km urban)"| B1
-    end
-
-    %% CLOUD MESSAGING
-    subgraph BROKER_ZONE ["☁️ 2. CLOUD MESSAGING"]
-        BROKER["HiveMQ Cloud (MQTT Broker)\n• Port: 8883 (TLS/SSL)\n• Telemetry Topic: mascotas/+/telemetria\n• Status Topic: mascotas/+/status"]
-    end
-
-    %% GCP BACKEND
-    subgraph BACKEND ["⚙️ 3. INGESTION & PROCESSING (GCP e2-micro)"]
-        direction TB
-        BE_GO["Go Ingestion Service\n• Concurrent Paho MQTT subscriber\n• WGS-84 Geodesic Engine (Vincenty/Haversine)\n• Dynamic geofencing & anomaly detection\n• Inactivity & disconnection watchdog"]
-    end
-
-    %% PERSISTENCE AND NOTIFICATIONS
-    subgraph GOOGLE_SERVICES ["🔥 4. PERSISTENCE & NOTIFICATIONS"]
-        direction LR
-        DB[("Cloud Firestore\n• Live doc: collars/{id}\n• Subcollection: history (15d TTL)\n• Subcollection: alerts (15d TTL)")]
-        FCM["Firebase Cloud Messaging (FCM)\nPush notifications in Spanish & English"]
-    end
-
-    %% MOBILE CLIENTS
-    subgraph CLIENTES ["👥 5. END USERS (Flutter Mobile)"]
-        direction LR
-        CLI_APP["📱 Flutter Mobile App\n• Google Maps with Breed Avatars\n• Reactive streaming via Firestore snapshots\n• Link quality, geofence & battery telemetry\n• Incident history & breadcrumb paths"]
-    end
-
-    %% LAYER CONNECTIONS
-    B3 -->|"Publishes JSON via MQTT over TLS"| BROKER
-    BROKER -->|"Continuous event subscription"| BE_GO
-
-    BE_GO -->|"Atomic transactions with TTL"| DB
-    BE_GO -->|"Dispatches critical push alerts"| FCM
-
-    DB -.->|"Reactive real-time stream"| CLI_APP
-    FCM -->|"Push notifications to device"| CLI_APP
-```
+| Module | Directory | Documentation |
+| :--- | :--- | :--- |
+| **Collar & Base Station Firmware** | `firmware/` | [`firmware/README.md`](firmware/README.md) |
+| **Go Ingestion Backend & Simulator** | `backend_suscriptor/` | [`backend_suscriptor/README.md`](backend_suscriptor/README.md) |
+| **Flutter Mobile App** | `michi_link_mobile/` | [`michi_link_mobile/README.md`](michi_link_mobile/README.md) |
+| **Wear OS Companion App** | `michi_link_wearos/` | [`michi_link_wearos/README.md`](michi_link_wearos/README.md) |
+| **FCM Push Test CLI** | `notification_sender/` | [`notification_sender/README.md`](notification_sender/README.md) |
 
 ---
 
@@ -174,11 +133,13 @@ flowchart TB
 - **Firmware**: [Arduino IDE 2.x](https://www.arduino.cc/en/software) or [PlatformIO](https://platformio.org/).
   - Board support for Heltec ESP32 (`v3.0.0+`) and Nordic nRF52 (`Adafruit nRF52 Board Support`).
   - Libraries: `RadioLib` (v6.6+), `TinyGPSPlus`, `PubSubClient`, `ArduinoJson` (v7+), `Adafruit_SSD1306`, `Adafruit_GFX`.
-- **Backend**: [Go SDK](https://go.dev/dl/) version `>= 1.22.0`.
+- **Backend**: [Go SDK](https://go.dev/dl/) version `>= 1.27.0`.
   - Google Cloud CLI (`gcloud`) authenticated with Application Default Credentials (ADC).
-- **Mobile**: [Flutter SDK](https://flutter.dev/docs/get-started/install) `>= 3.47.0` and [Dart SDK](https://dart.dev/get-dart) `>= 3.12.0 < 4.0.0`.
+- **Mobile**: [Flutter SDK](https://flutter.dev/docs/get-started/install) `>= 3.50.0` and [Dart SDK](https://dart.dev/get-dart) `>= 3.14.0 < 4.0.0`.
   - Configured Android Studio or Xcode environment.
   - Valid API keys for Google Maps SDK and downloaded `google-services.json` (Android) / `GoogleService-Info.plist` (iOS).
+- **Wear OS**: Android Studio with Android SDK (API 37) and a Wear OS emulator or paired watch.
+- **Notification CLI**: [Node.js](https://nodejs.org/) `>= 18.0` and a Firebase service account key (`serviceAccountKey.json`).
 
 ---
 
@@ -234,6 +195,23 @@ flowchart TB
    flutter run
    ```
 
+#### E. Wear OS Application (Kotlin & Jetpack Compose)
+1. Open `michi_link_wearos/` in Android Studio or build from the terminal.
+2. Ensure `app/google-services.json` and your Maps API key in `local.properties` / `AndroidManifest.xml` are configured.
+3. Run unit tests or install on a Wear OS emulator/device:
+   ```bash
+   cd michi_link_wearos
+   ./gradlew testDebugUnitTest
+   ```
+
+#### F. Notification Test CLI (Node.js)
+1. Navigate to `notification_sender/`, place `serviceAccountKey.json` in the folder, and run:
+   ```bash
+   cd notification_sender
+   npm install
+   npm start
+   ```
+
 ---
 
 ## 🛠️ Unified Command Table
@@ -254,6 +232,9 @@ flowchart TB
 | **Mobile (Flutter)** | `flutter run -d chrome` | Launches app in web browser for rapid UI and layout inspection. |
 | **Mobile (Flutter)** | `flutter build apk --release` | Builds optimized APK installer for Android devices. |
 | **Mobile (Flutter)** | `flutter build appbundle --release` | Compiles release Android App Bundle (AAB) for Google Play Store. |
+| **Wear OS (Gradle)** | `./gradlew testDebugUnitTest` | Runs Kotlin unit tests (e.g., `ModelMappingTest`). |
+| **Wear OS (Gradle)** | `./gradlew assembleDebug` | Builds debug APK for Wear OS emulator or watch. |
+| **Notification CLI** | `npm start` | Launches interactive FCM test notification dispatcher. |
 
 ---
 
@@ -261,28 +242,7 @@ flowchart TB
 
 ### 1. IoT Collar (Heltec T114)
 
-The collar node is built on the **Nordic nRF52840** microcontroller (ARM Cortex-M4 with FPU) paired with a **Semtech SX1262** transceiver and a **Quectel L76K** GNSS receiver.
-
-```mermaid
-stateDiagram-v2
-    [*] --> StandbySleep: Startup / Previous cycle complete
-    
-    StandbySleep --> WakeGNSS: RTC Timer expires (120 s)
-    WakeGNSS --> SearchFix: Asserts STANDBY pin (P1.02) and resumes UART
-    
-    SearchFix --> FixAcquired: Valid GPS Fix within active window
-    SearchFix --> TimeoutNoFix: Window expires (35 s) / Backoff
-    
-    TimeoutNoFix --> BeaconMode: Increments consecutive failure counter
-    FixAcquired --> TransmitLoRa: Packs coordinates, altitude & satellites
-    BeaconMode --> TransmitLoRa: Packs fix=0 flag & last known position
-    
-    TransmitLoRa --> EphemerisMaintenance: Ephemeris cycle due (~every 3h)?
-    EphemerisMaintenance --> SuspendHardware: Extends NMEA listening by 45 s
-    TransmitLoRa --> SuspendHardware: Standard cycle complete
-    
-    SuspendHardware --> StandbySleep: Sleeps SX1262 radio & sets L76K to Standby (~0.4 mA)
-```
+The collar node is built on the **Nordic nRF52840** microcontroller (ARM Cortex-M4 with FPU) paired with a **Semtech SX1262** transceiver and a **Quectel L76K** GNSS receiver. For the full state machine diagram and function-level breakdown, see [`firmware/README.md`](firmware/README.md).
 
 - **Advanced Power Management**:
   - The L76K GNSS module is switched into standby mode via hardware using the physical `STANDBY` pin (P1.02), eliminating vulnerabilities where chips ignore software NMEA commands.
@@ -296,39 +256,7 @@ stateDiagram-v2
 
 ### 2. Base Station (Heltec WiFi LoRa 32 V3)
 
-The base station is stationary inside the owner's home and is powered by an **ESP32-S3** with a 0.96-inch monochrome OLED display (SSD1306).
-
-```mermaid
-flowchart TD
-    RX_INT(["⚡ LoRa DIO1 Interrupt\n(Packet received on SX1262)"])
-    
-    subgraph S1 ["1. EXTRACTION & RF VALIDATION"]
-        READ_PKT["Read SPI buffer (23 Bytes)\nCalculate RSSI and SNR"]
-        CRC_CHECK{"Valid Length and CRC?"}
-    end
-
-    subgraph S2 ["2. UNPACKING & TELEMETRY"]
-        UNPACK["Unpack MinimalCollarPacket:\n• collar_id (Hex)\n• Scaled coordinates (÷1e7)\n• Battery state (Non-linear mV to % curve)\n• GPS flags and Satellites"]
-        GAP_CHECK["Packet loss detection\n(gap = seq_current - seq_previous - 1)"]
-    end
-
-    subgraph S3 ["3. LOCAL PROCESSING & FEEDBACK"]
-        OLED["Update OLED display:\n• WiFi and MQTT status\n• Estimated distance to home\n• Coordinates and RSSI"]
-        LED["Diagnostic LED blink (Pin 35)"]
-    end
-
-    subgraph S4 ["4. CLOUD PUBLISHING"]
-        BUILD_JSON["Serialize enriched JSON payload"]
-        MQTT_PUB["Publish to HiveMQ Cloud\nTopic: mascotas/{device_id}/telemetria\nQoS: 1"]
-    end
-
-    RX_INT --> READ_PKT --> CRC_CHECK
-    CRC_CHECK -->|"Valid"| UNPACK --> GAP_CHECK
-    CRC_CHECK -->|"Corrupted"| DROP(["Discard packet"])
-    GAP_CHECK --> OLED
-    GAP_CHECK --> LED
-    GAP_CHECK --> BUILD_JSON --> MQTT_PUB
-```
+The base station is stationary inside the owner's home and is powered by an **ESP32-S3** with a 0.96-inch monochrome OLED display (SSD1306). It listens for `MinimalCollarPacket` frames via DIO1 interrupts, validates payload size, computes non-linear LiPo battery percentages and packet sequence gaps, updates the local OLED diagnostics, and publishes enriched JSON payloads to HiveMQ Cloud over TLS. See [`firmware/README.md`](firmware/README.md) for the complete reception pipeline.
 
 - **Non-Linear Battery Curve**: Translates millivolts into percentage using a piecewise linear algorithm calibrated to lithium-ion discharge chemistry (from 4160 mV for 100% down to 3000 mV for cutoff).
 - **Packet Gap Metrics**: Tracks missing sequences (`packets_lost_gap`) while handling 16-bit integer rollover safely.
@@ -377,44 +305,7 @@ struct __attribute__((packed)) MinimalCollarPacket {
 
 ### 4. Ingestion and Processing Backend in Go
 
-The [`backend_suscriptor`](backend_suscriptor) service runs as a concurrent daemon in Go on a Google Cloud Compute Engine `e2-micro` virtual machine.
-
-```mermaid
-flowchart TD
-    SUB["Concurrent MQTT Subscriber (Paho Go)"]
-    
-    subgraph INGEST_ENGINE ["INGESTION & RULES ENGINE"]
-        direction TB
-        PARSE["JSON Validation & Deserialization"]
-        GEO["WGS-84 Geodesic Distance Engine"]
-        DIFF["Packet Loss & Reliability Metrics"]
-        
-        TX["Atomic Firestore Transaction:
-        • Updates live document 'collars/{id}'
-        • Reads configuration ('max_distance_m', 'notif_language')
-        • Evaluates state transitions for alerts"]
-        
-        PARSE --> GEO --> DIFF --> TX
-    end
-
-    subgraph ACTIONS ["TRIGGERED ACTIONS"]
-        direction LR
-        HIST["Write to 'history' Subcollection\n(15-day TTL with 'expire_at')"]
-        ALERTS["Write to 'alerts' Subcollection\n(Event log with severity level)"]
-        PUSH["Dispatch FCM Push Notifications\n(Bilingual ES / EN messages)"]
-    end
-
-    subgraph WATCHDOG ["INACTIVITY WATCHDOG (Goroutine)"]
-        WD_CHECK["Periodic review of 'last_seen'\n(If elapsed > interval * 2)"]
-        WD_OFF["Updates 'is_online = false' in Firestore"]
-        WD_CHECK --> WD_OFF
-    end
-
-    SUB --> INGEST_ENGINE
-    TX --> HIST
-    TX --> ALERTS
-    TX --> PUSH
-```
+The [`backend_suscriptor`](backend_suscriptor/README.md) service runs as a concurrent daemon in Go on a Google Cloud Compute Engine `e2-micro` virtual machine, alongside a synthetic MQTT telemetry simulator (`cmd/simulator`). See [`backend_suscriptor/README.md`](backend_suscriptor/README.md) for its internal architecture diagram and function reference.
 
 - **WGS-84 Geodesic Engine**: Calculates exact surface distance along the standard WGS-84 reference ellipsoid (`a = 6378137.0 m`, `f = 1/298.257223563`), providing sub-meter accuracy between the pet's collar and home coordinates.
 - **Spam-Free State Transitions**: Ingested telemetry is compared against the persisted Firestore document inside an atomic transaction. Push notifications are dispatched only during genuine state transitions (e.g., transition from inside to outside geofence, or normal to critical battery), preventing repeated notifications on every periodic frame.
@@ -508,6 +399,22 @@ lib/
 - **Dynamic Google Maps Markers**: In-memory canvas generator rendering custom SVG cat avatars for 10 distinct breeds, surrounded by live geofence radius indicators.
 - **Dual Environment Architecture**: Seamless switching between `Environment.mock` (isolated offline demo mode with synthetic data) and `Environment.prod` (live Firebase & Firestore connectivity).
 - **Material 3 Expressive System**: Powered by `expressive_kit`, dynamically computing harmonic color schemes from a user-selected seed color.
+
+---
+
+### 7. Wear OS Application (Kotlin & Jetpack Compose)
+
+The companion smartwatch application [`michi_link_wearos`](michi_link_wearos/README.md) is built natively for **Wear OS** (targeting Android 17 / API 37) using **Jetpack Compose for Wear OS** and **Material 3 Expressive**:
+
+- **Real-Time Map & Rotary Zoom**: `MapScreen` renders dark M3 Google Maps with custom cat breed SVG markers, home base station marker, safe-zone geofence circle, curved top clock pill (`CurvedClockPill`), and rotary crown zoom.
+- **Pet Selector**: `CatsListScreen` uses `TransformingLazyColumn` to switch the active tracked collar.
+- **Wearable Data Layer & Smart Notifications**: Shares `applicationId` (`com.pmorales.michi.link`) with `michi_link_mobile` to sync collars via `DataClient` / `MessageClient` / `CapabilityClient` and manage FCM topic subscriptions (`MichiWearMessagingService`) with `NO_BRIDGING` to avoid duplicate alerts.
+
+---
+
+### 8. FCM Notification Testing CLI
+
+[`notification_sender`](notification_sender/README.md) is a standalone Node.js CLI tool using `firebase-admin` to test push notifications across `CRITICAL`, `WARNING`, and `INFO` channels by FCM topic or device token.
 
 ---
 
@@ -633,7 +540,7 @@ Implement a hybrid data model in **Cloud Firestore**:
 - **Date**: 2026-10-24
 
 #### Context
-The mobile client coordinates GPS hardware, mapping SDKs, Firestore reactive streams, local offline Hive caching, and multiple UI states (geofences, telemetry, alerts, settings). A clean, decoupled, and highly testable architecture was required, with frictionless switching between production and offline demo environments.
+The mobile client coordinates GPS hardware, mapping SDKs, Firestore reactive streams, local offline Hive CE caching, and multiple UI states (geofences, telemetry, alerts, settings). A clean, decoupled, and highly testable architecture was required, with frictionless switching between production and offline demo environments.
 
 #### Decision
 Adopt a **Feature-First Architecture** combining **BLoC / Cubit** for unidirectional reactive state management and **GetIt (Service Locator)** with an abstract service factory (`ServiceFactory`) for dependency injection across environments (`Environment.mock` vs `Environment.prod`).
@@ -701,7 +608,8 @@ Michi_Link/
 │   │   └── models/               # Shared models, JSON payloads, and Firestore schema types
 │   ├── deploy.sh                 # Compilation and systemd automated deployment script
 │   ├── go.mod                    # Go module and dependencies
-│   └── go.sum
+│   ├── go.sum
+│   └── README.md                 # Backend architecture & function reference
 ├── docs/                         # System documentation and architecture assets
 │   └── architecture/             # Architecture diagrams generated with stack-diagram
 │         ├── michi-link-architecture.png
@@ -709,12 +617,8 @@ Michi_Link/
 │         └── michi-link-architecture.html
 ├── firmware/                     # Embedded C++ / Arduino source code
 │   ├── base_esp32/               # Firmware for Heltec WiFi LoRa 32 V3 (ESP32-S3)
-│   │   ├── base_esp32.ino        # LoRa reception, OLED display, WiFi and MQTT publication
-│   │   └── packet.h              # 23-byte binary packet structure definition
-│   └── collar_t114/              # Firmware for Heltec T114 (Nordic nRF52840)
-│         ├── collar_t114.ino     # Power management, GNSS reading, and LoRa transmission
-│         ├── config.h            # RF parameters, pin mappings, and timing windows
-│         └── packet.h              # Identical MinimalCollarPacket binary layout
+│   ├── collar_t114/              # Firmware for Heltec T114 (Nordic nRF52840)
+│   └── README.md                 # Collar & base station firmware architecture
 ├── michi_link_mobile/            # Cross-platform Flutter mobile client
 │   ├── android/                  # Native Android configuration, Gradle & manifests
 │   ├── ios/                      # Native iOS configuration & Runner workspace
@@ -731,11 +635,17 @@ Michi_Link/
 │   │   └── main.dart             # Mobile app entrypoint
 │   ├── test/                     # Unit and widget test suites with mocktail and bloc_test
 │   ├── pubspec.yaml              # Flutter dependencies and metadata
-│   └── l10n.yaml                 # Localization generator configuration
+│   ├── l10n.yaml                 # Localization generator configuration
+│   └── README.md                 # Mobile app architecture & module reference
+├── michi_link_wearos/            # Native Wear OS companion app (Kotlin & Compose)
+│   ├── app/src/main/kotlin/      # ViewModels, UI screens, Data Layer, Firestore & FCM
+│   ├── app/src/main/assets/cats/ # SVG breed avatars shared with mobile
+│   ├── app/src/test/kotlin/      # Unit tests (ModelMappingTest)
+│   └── README.md                 # Wear OS architecture & Data Layer reference
 ├── notification_sender/          # Local Node.js CLI tool for testing FCM push alerts
 │   ├── index.js                  # Interactive and manual CLI for FCM topics and device tokens
 │   ├── package.json
-│   └── README.md
+│   └── README.md                 # CLI usage & architecture reference
 ├── LICENSE                       # Open-source MIT License
 └── README.md                     # Master project technical documentation
 ```

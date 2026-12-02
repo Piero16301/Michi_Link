@@ -4,50 +4,50 @@ version: 1.0.0
 publish_to: none
 
 environment:
-  sdk: '>=3.12.0 <4.0.0'
-  flutter: ">=3.47.0"
+  sdk: '>=3.14.0 <4.0.0'
+  flutter: ">=3.50.0"
 
 dependencies:
-  bloc: ^9.2.1
-  cloud_firestore: ^7.1.0
+  bloc: ^9.2.2
+  cloud_firestore: ^7.2.0
   country_flags: ^4.1.2
   device_info_plus: ^13.3.0
   equatable: ^3.0.0
-  expressive_kit: ^0.0.9
-  firebase_analytics: ^13.0.1
-  firebase_core: ^5.1.0
-  firebase_crashlytics: ^6.0.1
-  firebase_messaging: ^17.0.1
-  firebase_performance: ^0.12.1
+  expressive_kit: ^2.0.1
+  firebase_analytics: ^13.1.0
+  firebase_core: ^5.2.0
+  firebase_crashlytics: ^6.1.0
+  firebase_messaging: ^17.1.0
+  firebase_performance: ^0.12.2
   flutter:
     sdk: flutter
-  flutter_bloc: ^9.1.1
-  flutter_local_notifications: ^22.3.3
+  flutter_bloc: ^9.1.2
+  flutter_local_notifications: ^23.0.4
   flutter_localizations:
     sdk: flutter
-  flutter_svg: ^2.3.2
+  flutter_svg: ^2.5.1
   geolocator: ^14.1.2
   get_it: ^9.3.0
-  go_router: ^18.1.2
-  google_maps_flutter: ^2.19.0
-  hive: ^2.2.3
-  hive_flutter: ^1.1.0
+  go_router: ^18.1.5
+  google_maps_flutter: ^2.20.0
+  hive_ce: ^2.24.0
+  hive_ce_flutter: ^2.6.0
   hugeicons: ^4.4.0
   intl: ^0.20.3
-  material_ui: ^1.9.0
+  material_ui: ^1.12.0
   package_info_plus: ^10.2.2
   shimmer: ^4.0.0
 
 dev_dependencies:
-  bloc_lint: ^0.4.3
-  bloc_test: ^10.0.0
-  bloc_tools: ^0.1.0-dev.25
+  bloc_lint: ^0.4.4
+  bloc_test: ^10.0.1
+  bloc_tools: ^0.1.0-dev.26
   flutter_launcher_icons: ^0.14.4
   flutter_test:
     sdk: flutter
   mocktail: ^1.0.5
   plugin_platform_interface: ^2.1.8
-  very_good_analysis: ^11.0.0
+  very_good_analysis: ^11.1.0
 
 flutter_launcher_icons:
   android: true

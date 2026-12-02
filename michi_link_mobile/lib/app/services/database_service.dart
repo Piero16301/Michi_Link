@@ -4,7 +4,7 @@ import 'package:expressive_kit/expressive_kit.dart';
 import 'package:michi_link_mobile/app/app.dart';
 
 class DatabaseService {
-  DatabaseService({required this._databaseRepository});
+  new({required this._databaseRepository});
 
   final DatabaseRepository _databaseRepository;
 

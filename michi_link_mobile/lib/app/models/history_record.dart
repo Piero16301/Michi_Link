@@ -9,7 +9,7 @@ import 'package:michi_link_mobile/app/models/collar_status.dart';
 /// {@endtemplate}
 class HistoryRecord extends Equatable {
   /// {@macro history_record}
-  const HistoryRecord({
+  const new({
     required this.id,
     required this.coords,
     required this.radio,
@@ -20,7 +20,7 @@ class HistoryRecord extends Equatable {
   });
 
   /// Creates an instance of [HistoryRecord] from a [Map]
-  factory HistoryRecord.fromJson(Map<String, dynamic> json, {String? id}) {
+  factory fromJson(Map<String, dynamic> json, {String? id}) {
     return HistoryRecord(
       id: id ?? '',
       coords: json['coords'] is Map

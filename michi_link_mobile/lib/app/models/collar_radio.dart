@@ -5,7 +5,7 @@ import 'package:equatable/equatable.dart';
 /// {@endtemplate}
 class CollarRadio extends Equatable {
   /// {@macro collar_radio}
-  const CollarRadio({
+  const new({
     required this.distanceHomeM,
     required this.packetsLostGap,
     required this.rssi,
@@ -13,7 +13,7 @@ class CollarRadio extends Equatable {
   });
 
   /// Creates an instance of [CollarRadio] from a [Map]
-  factory CollarRadio.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return CollarRadio(
       distanceHomeM: (json['distance_home_m'] as num?)?.toDouble() ?? 0.0,
       packetsLostGap: (json['packets_lost_gap'] as num?)?.toInt() ?? 0,

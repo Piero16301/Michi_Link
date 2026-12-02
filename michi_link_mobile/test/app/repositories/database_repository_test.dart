@@ -7,26 +7,26 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:michi_link_mobile/app/app.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockFirebaseFirestore extends Mock implements FirebaseFirestore {}
+class MockFirebaseFirestore extends Mock implements FirebaseFirestore;
 
 class MockCollectionReference extends Mock
-    implements CollectionReference<Map<String, dynamic>> {}
+    implements CollectionReference<Map<String, dynamic>>;
 
 class MockDocumentReference extends Mock
-    implements DocumentReference<Map<String, dynamic>> {}
+    implements DocumentReference<Map<String, dynamic>>;
 
 class MockDocumentSnapshot extends Mock
-    implements DocumentSnapshot<Map<String, dynamic>> {}
+    implements DocumentSnapshot<Map<String, dynamic>>;
 
-class MockQuery extends Mock implements Query<Map<String, dynamic>> {}
+class MockQuery extends Mock implements Query<Map<String, dynamic>>;
 
 class MockQuerySnapshot extends Mock
-    implements QuerySnapshot<Map<String, dynamic>> {}
+    implements QuerySnapshot<Map<String, dynamic>>;
 
 class MockQueryDocumentSnapshot extends Mock
-    implements QueryDocumentSnapshot<Map<String, dynamic>> {}
+    implements QueryDocumentSnapshot<Map<String, dynamic>>;
 
-class FakeSetOptions extends Fake implements SetOptions {}
+class FakeSetOptions extends Fake implements SetOptions;
 
 void main() {
   group('DatabaseRepository', () {
@@ -106,17 +106,14 @@ void main() {
         mockDeviceDocRef = MockDocumentReference();
         repo = FirestoreDatabaseRepository(firestore: mockFirestore);
 
-        when(
-          () => mockFirestore.collection('collars'),
-        ).thenReturn(mockCollarsCollection);
+        when(() => mockFirestore.collection('collars'))
+            .thenReturn(mockCollarsCollection);
         when(() => mockCollarsCollection.doc(any())).thenReturn(mockDocRef);
 
-        when(
-          () => mockFirestore.collection('devices'),
-        ).thenReturn(mockDevicesCollection);
-        when(
-          () => mockDevicesCollection.doc(any()),
-        ).thenReturn(mockDeviceDocRef);
+        when(() => mockFirestore.collection('devices'))
+            .thenReturn(mockDevicesCollection);
+        when(() => mockDevicesCollection.doc(any()))
+            .thenReturn(mockDeviceDocRef);
       });
 
       test('defaults to FirebaseFirestore.instance when omitted', () {
@@ -128,9 +125,8 @@ void main() {
       test('getCollarStream emits CollarModel from document snapshot', () {
         final mockSnapshot = MockDocumentSnapshot();
         when(() => mockSnapshot.exists).thenReturn(true);
-        when(
-          () => mockDocRef.snapshots(),
-        ).thenAnswer((_) => Stream.value(mockSnapshot));
+        when(() => mockDocRef.snapshots())
+            .thenAnswer((_) => Stream.value(mockSnapshot));
         when(mockSnapshot.data).thenReturn(<String, dynamic>{
           'device_id': 'COLLAR_1',
           'name': 'Michi',
@@ -272,15 +268,12 @@ void main() {
           final alertsQuerySnapshot = MockQuerySnapshot();
           final alertDoc = MockQueryDocumentSnapshot();
 
-          when(
-            () => mockDocRef.collection('alerts'),
-          ).thenReturn(alertsCollection);
-          when(
-            () => alertsCollection.orderBy('timestamp', descending: true),
-          ).thenReturn(alertsQuery);
-          when(
-            alertsQuery.snapshots,
-          ).thenAnswer((_) => Stream.value(alertsQuerySnapshot));
+          when(() => mockDocRef.collection('alerts'))
+              .thenReturn(alertsCollection);
+          when(() => alertsCollection.orderBy('timestamp', descending: true))
+              .thenReturn(alertsQuery);
+          when(alertsQuery.snapshots)
+              .thenAnswer((_) => Stream.value(alertsQuerySnapshot));
           when(() => alertsQuerySnapshot.docs).thenReturn([alertDoc]);
           when(() => alertDoc.id).thenReturn('ALERT_1');
           when(alertDoc.data).thenReturn(<String, dynamic>{
@@ -314,9 +307,8 @@ void main() {
         final start = DateTime(2026, 10, 22, 10);
         final end = DateTime(2026, 10, 22, 12);
 
-        when(
-          () => mockDocRef.collection('history'),
-        ).thenReturn(historyCollection);
+        when(() => mockDocRef.collection('history'))
+            .thenReturn(historyCollection);
         when(
           () => historyCollection.where(
             'timestamp',
@@ -329,12 +321,10 @@ void main() {
             isLessThanOrEqualTo: Timestamp.fromDate(end),
           ),
         ).thenReturn(query2);
-        when(
-          () => query2.orderBy('timestamp', descending: true),
-        ).thenReturn(query3);
-        when(
-          query3.snapshots,
-        ).thenAnswer((_) => Stream.value(historyQuerySnapshot));
+        when(() => query2.orderBy('timestamp', descending: true))
+            .thenReturn(query3);
+        when(query3.snapshots)
+            .thenAnswer((_) => Stream.value(historyQuerySnapshot));
         when(() => historyQuerySnapshot.docs).thenReturn([historyDoc]);
         when(() => historyDoc.id).thenReturn('HIST_1');
         when(historyDoc.data).thenReturn(<String, dynamic>{
@@ -385,9 +375,8 @@ void main() {
         });
 
         test('sets device info when deviceInfo is provided', () {
-          when(
-            () => mockDeviceDocRef.set(any(), any()),
-          ).thenAnswer((_) async {});
+          when(() => mockDeviceDocRef.set(any(), any()))
+              .thenAnswer((_) async {});
 
           const info = AppDeviceInfo(id: 'device-123');
 
@@ -401,9 +390,8 @@ void main() {
         test(
           'removes collar from enabledCollars when collar is already present',
           () {
-            when(
-              () => mockDeviceDocRef.set(any(), any()),
-            ).thenAnswer((_) async {});
+            when(() => mockDeviceDocRef.set(any(), any()))
+                .thenAnswer((_) async {});
 
             repo.updateDeviceSettings(
               token: 'valid_token',
@@ -435,9 +423,8 @@ void main() {
         );
 
         test('adds collar to enabledCollars when collar is not present', () {
-          when(
-            () => mockDeviceDocRef.set(any(), any()),
-          ).thenAnswer((_) async {});
+          when(() => mockDeviceDocRef.set(any(), any()))
+              .thenAnswer((_) async {});
 
           repo.updateDeviceSettings(
             token: 'valid_token',
@@ -465,9 +452,8 @@ void main() {
 
         test('unions enabledCollars when collarToModify is null '
             'but enabledCollars is provided', () {
-          when(
-            () => mockDeviceDocRef.set(any(), any()),
-          ).thenAnswer((_) async {});
+          when(() => mockDeviceDocRef.set(any(), any()))
+              .thenAnswer((_) async {});
 
           repo.updateDeviceSettings(
             token: 'valid_token',
@@ -494,9 +480,8 @@ void main() {
 
         test('does not update enabledCollars when '
             'collarToModify and enabledCollars are null', () {
-          when(
-            () => mockDeviceDocRef.set(any(), any()),
-          ).thenAnswer((_) async {});
+          when(() => mockDeviceDocRef.set(any(), any()))
+              .thenAnswer((_) async {});
 
           repo.updateDeviceSettings(
             token: 'valid_token',

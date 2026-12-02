@@ -10,7 +10,7 @@ import 'package:michi_link_mobile/app/app.dart';
 part 'app_state.dart';
 
 class AppCubit extends Cubit<AppState> {
-  AppCubit({LocalStorageService? localStorage})
+  new({LocalStorageService? localStorage})
     : _localStorage = localStorage ?? getIt<LocalStorageService>(),
       super(const AppState()) {
     _selectedCollarSubscription = _localStorage

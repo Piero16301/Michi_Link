@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 class MetricCard extends StatelessWidget {
-  const MetricCard({required this.child, super.key});
+  const new({required this.child, super.key});
 
   final Widget child;
 

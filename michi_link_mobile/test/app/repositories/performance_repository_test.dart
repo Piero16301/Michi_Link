@@ -3,9 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:michi_link_mobile/app/app.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockFirebasePerformance extends Mock implements FirebasePerformance {}
+class MockFirebasePerformance extends Mock implements FirebasePerformance;
 
-class MockPerformanceTrace extends Mock implements Trace {}
+class MockPerformanceTrace extends Mock implements Trace;
 
 void main() {
   group('PerformanceRepository', () {

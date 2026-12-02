@@ -7,9 +7,9 @@ import 'package:michi_link_mobile/app/app.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockLocalStorageServiceInternal extends Mock
-    implements LocalStorageService {}
+    implements LocalStorageService;
 
-class MockAnalyticsServiceInternal extends Mock implements AnalyticsService {}
+class MockAnalyticsServiceInternal extends Mock implements AnalyticsService;
 
 void main() {
   setUpAll(() {
@@ -28,9 +28,8 @@ void main() {
       analyticsService = MockAnalyticsServiceInternal();
       selectedCollarController = StreamController<String?>.broadcast();
 
-      when(
-        () => localStorage.getSelectedCollarIdStream(),
-      ).thenAnswer((_) => selectedCollarController.stream);
+      when(() => localStorage.getSelectedCollarIdStream())
+          .thenAnswer((_) => selectedCollarController.stream);
 
       if (getIt.isRegistered<AnalyticsService>()) {
         await getIt.unregister<AnalyticsService>();
@@ -47,7 +46,7 @@ void main() {
     tearDown(() async {
       await selectedCollarController.close();
       if (getIt.isRegistered<AnalyticsService>()) {
-        getIt.unregister<AnalyticsService>();
+        await getIt.unregister<AnalyticsService>();
       }
     });
 
@@ -68,33 +67,28 @@ void main() {
 
     test('initialLoad sets defaults when local storage has null values', () {
       when(() => localStorage.getLanguage()).thenReturn(null);
-      when(
-        () => localStorage.saveLanguage(language: any(named: 'language')),
-      ).thenReturn(null);
+      when(() => localStorage.saveLanguage(language: any(named: 'language')))
+          .thenReturn(null);
       when(() => localStorage.getTheme()).thenReturn(null);
-      when(
-        () => localStorage.saveTheme(theme: any(named: 'theme')),
-      ).thenReturn(null);
+      when(() => localStorage.saveTheme(theme: any(named: 'theme')))
+          .thenReturn(null);
       when(() => localStorage.getBaseColor()).thenReturn(null);
-      when(
-        () => localStorage.saveBaseColor(baseColor: any(named: 'baseColor')),
-      ).thenReturn(null);
+      when(() => localStorage.saveBaseColor(baseColor: any(named: 'baseColor')))
+          .thenReturn(null);
       when(() => localStorage.getFontFamily()).thenReturn(null);
       when(
         () => localStorage.saveFontFamily(fontFamily: any(named: 'fontFamily')),
       ).thenReturn(null);
-      when(
-        () => localStorage.getSelectedCollarId(),
-      ).thenReturn('COLLAR_DEFAULT');
+      when(() => localStorage.getSelectedCollarId())
+          .thenReturn('COLLAR_DEFAULT');
+      when(() => localStorage.getCollars()).thenReturn([]);
 
       final cubit = AppCubit(localStorage: localStorage)..initialLoad();
 
-      verify(
-        () => localStorage.saveLanguage(language: any(named: 'language')),
-      ).called(1);
-      verify(
-        () => localStorage.saveTheme(theme: any(named: 'theme')),
-      ).called(1);
+      verify(() => localStorage.saveLanguage(language: any(named: 'language')))
+          .called(1);
+      verify(() => localStorage.saveTheme(theme: any(named: 'theme')))
+          .called(1);
       verify(
         () => localStorage.saveBaseColor(baseColor: any(named: 'baseColor')),
       ).called(1);
@@ -107,9 +101,8 @@ void main() {
     blocTest<AppCubit, AppState>(
       'changeLanguage saves language, logs analytics and emits state',
       build: () {
-        when(
-          () => localStorage.saveLanguage(language: any(named: 'language')),
-        ).thenReturn(null);
+        when(() => localStorage.saveLanguage(language: any(named: 'language')))
+            .thenReturn(null);
         return AppCubit(localStorage: localStorage);
       },
       act: (cubit) => cubit.changeLanguage(language: const Locale('fr')),
@@ -121,9 +114,8 @@ void main() {
         ),
       ],
       verify: (_) {
-        verify(
-          () => localStorage.saveLanguage(language: const Locale('fr')),
-        ).called(1);
+        verify(() => localStorage.saveLanguage(language: const Locale('fr')))
+            .called(1);
         verify(
           () => analyticsService.logEvent(
             name: 'change_language',
@@ -136,9 +128,8 @@ void main() {
     blocTest<AppCubit, AppState>(
       'changeTheme saves theme, logs analytics and emits state',
       build: () {
-        when(
-          () => localStorage.saveTheme(theme: any(named: 'theme')),
-        ).thenReturn(null);
+        when(() => localStorage.saveTheme(theme: any(named: 'theme')))
+            .thenReturn(null);
         return AppCubit(localStorage: localStorage);
       },
       act: (cubit) => cubit.changeTheme(theme: ThemeMode.dark),
@@ -169,9 +160,8 @@ void main() {
         isA<AppState>().having((s) => s.baseColor, 'baseColor', Colors.teal),
       ],
       verify: (_) {
-        verify(
-          () => localStorage.saveBaseColor(baseColor: Colors.teal),
-        ).called(1);
+        verify(() => localStorage.saveBaseColor(baseColor: Colors.teal))
+            .called(1);
         verify(
           () => analyticsService.logEvent(
             name: 'change_base_color',
@@ -195,9 +185,8 @@ void main() {
         isA<AppState>().having((s) => s.fontFamily, 'fontFamily', 'Inter'),
       ],
       verify: (_) {
-        verify(
-          () => localStorage.saveFontFamily(fontFamily: 'Inter'),
-        ).called(1);
+        verify(() => localStorage.saveFontFamily(fontFamily: 'Inter'))
+            .called(1);
         verify(
           () => analyticsService.logEvent(
             name: 'change_font_family',
@@ -215,9 +204,8 @@ void main() {
       final cubit = AppCubit(localStorage: localStorage)
         ..changeSelectedCollarId(deviceId: 'COLLAR_999');
 
-      verify(
-        () => localStorage.saveSelectedCollarId(deviceId: 'COLLAR_999'),
-      ).called(1);
+      verify(() => localStorage.saveSelectedCollarId(deviceId: 'COLLAR_999'))
+          .called(1);
       unawaited(cubit.close());
     });
   });

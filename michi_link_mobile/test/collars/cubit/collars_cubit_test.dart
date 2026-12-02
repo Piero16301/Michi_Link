@@ -5,11 +5,11 @@ import 'package:michi_link_mobile/app/app.dart';
 import 'package:michi_link_mobile/collars/collars.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockLocalStorageService extends Mock implements LocalStorageService {}
+class MockLocalStorageService extends Mock implements LocalStorageService;
 
-class MockDatabaseService extends Mock implements DatabaseService {}
+class MockDatabaseService extends Mock implements DatabaseService;
 
-class MockNotificationService extends Mock implements NotificationService {}
+class MockNotificationService extends Mock implements NotificationService;
 
 void main() {
   setUpAll(() {
@@ -44,12 +44,10 @@ void main() {
       ).thenAnswer((_) async {});
 
       when(() => localStorage.getCollars()).thenReturn(['COLLAR_1']);
-      when(
-        () => localStorage.getCollarsStream(),
-      ).thenAnswer((_) => collarsStreamController.stream);
-      when(
-        () => localStorage.saveCollars(collars: any(named: 'collars')),
-      ).thenAnswer((_) async {});
+      when(() => localStorage.getCollarsStream())
+          .thenAnswer((_) => collarsStreamController.stream);
+      when(() => localStorage.saveCollars(collars: any(named: 'collars')))
+          .thenAnswer((_) async {});
       when(
         () =>
             localStorage.saveSelectedCollarId(deviceId: any(named: 'deviceId')),
@@ -118,12 +116,10 @@ void main() {
           notificationService: notificationService,
         )..addCollar(deviceId: 'NEW_COLLAR');
 
-        verify(
-          () => localStorage.saveCollars(collars: ['NEW_COLLAR']),
-        ).called(1);
-        verify(
-          () => localStorage.saveSelectedCollarId(deviceId: 'NEW_COLLAR'),
-        ).called(1);
+        verify(() => localStorage.saveCollars(collars: ['NEW_COLLAR']))
+            .called(1);
+        verify(() => localStorage.saveSelectedCollarId(deviceId: 'NEW_COLLAR'))
+            .called(1);
         verify(
           () => notificationService.toggleCollarTopic(
             deviceId: 'NEW_COLLAR',
@@ -217,9 +213,8 @@ void main() {
 
       test('removes collar and updates selectedCollarId if removed collar was '
           'selected', () {
-        when(
-          () => localStorage.getCollars(),
-        ).thenReturn(['COLLAR_1', 'COLLAR_2']);
+        when(() => localStorage.getCollars())
+            .thenReturn(['COLLAR_1', 'COLLAR_2']);
         when(() => localStorage.getSelectedCollarId()).thenReturn('COLLAR_1');
 
         final cubit = CollarsCubit(
@@ -229,9 +224,8 @@ void main() {
         )..removeCollar('COLLAR_1');
 
         verify(() => localStorage.saveCollars(collars: ['COLLAR_2'])).called(1);
-        verify(
-          () => localStorage.saveSelectedCollarId(deviceId: 'COLLAR_2'),
-        ).called(1);
+        verify(() => localStorage.saveSelectedCollarId(deviceId: 'COLLAR_2'))
+            .called(1);
         verify(
           () => notificationService.toggleCollarTopic(
             deviceId: 'COLLAR_1',
@@ -283,9 +277,8 @@ void main() {
         'removes collar and does not change selected if different collar was '
         'selected',
         () {
-          when(
-            () => localStorage.getCollars(),
-          ).thenReturn(['COLLAR_1', 'COLLAR_2']);
+          when(() => localStorage.getCollars())
+              .thenReturn(['COLLAR_1', 'COLLAR_2']);
           when(() => localStorage.getSelectedCollarId()).thenReturn('COLLAR_2');
 
           final cubit = CollarsCubit(
@@ -294,9 +287,8 @@ void main() {
             notificationService: notificationService,
           )..removeCollar('COLLAR_1');
 
-          verify(
-            () => localStorage.saveCollars(collars: ['COLLAR_2']),
-          ).called(1);
+          verify(() => localStorage.saveCollars(collars: ['COLLAR_2']))
+              .called(1);
           verifyNever(
             () => localStorage.saveSelectedCollarId(
               deviceId: any(named: 'deviceId'),

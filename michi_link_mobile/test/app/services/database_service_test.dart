@@ -2,8 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:michi_link_mobile/app/app.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockDatabaseRepositoryInternal extends Mock
-    implements DatabaseRepository {}
+class MockDatabaseRepositoryInternal extends Mock implements DatabaseRepository;
 
 void main() {
   setUpAll(() {
@@ -29,9 +28,8 @@ void main() {
 
     test('getCollarStream delegates to repository', () {
       final collar = CollarModel.fromJson(const {'device_id': 'COLLAR_1'});
-      when(
-        () => repository.getCollarStream(deviceId: 'COLLAR_1'),
-      ).thenAnswer((_) => Stream.value(collar));
+      when(() => repository.getCollarStream(deviceId: 'COLLAR_1'))
+          .thenAnswer((_) => Stream.value(collar));
 
       expect(service.getCollarStream(deviceId: 'COLLAR_1'), emits(collar));
       verify(() => repository.getCollarStream(deviceId: 'COLLAR_1')).called(1);
@@ -82,17 +80,15 @@ void main() {
     });
 
     test('getAlertRecordsStream delegates to repository', () {
-      when(
-        () => repository.getAlertRecordsStream(deviceId: 'COLLAR_1'),
-      ).thenAnswer((_) => Stream.value([]));
+      when(() => repository.getAlertRecordsStream(deviceId: 'COLLAR_1'))
+          .thenAnswer((_) => Stream.value([]));
 
       expect(
         service.getAlertRecordsStream(deviceId: 'COLLAR_1'),
         emits(isEmpty),
       );
-      verify(
-        () => repository.getAlertRecordsStream(deviceId: 'COLLAR_1'),
-      ).called(1);
+      verify(() => repository.getAlertRecordsStream(deviceId: 'COLLAR_1'))
+          .called(1);
     });
 
     test('getHistoryRecordsStream delegates to repository', () {

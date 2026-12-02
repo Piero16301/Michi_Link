@@ -5,7 +5,7 @@ import 'package:michi_link_mobile/app/app.dart';
 import 'package:michi_link_mobile/notifications/notifications.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockDatabaseService extends Mock implements DatabaseService {}
+class MockDatabaseService extends Mock implements DatabaseService;
 
 void main() {
   group('NotificationsCubit', () {

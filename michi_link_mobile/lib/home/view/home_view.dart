@@ -4,7 +4,7 @@ import 'package:michi_link_mobile/app/app.dart';
 import 'package:michi_link_mobile/home/home.dart';
 
 class HomeView extends StatelessWidget {
-  const HomeView({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

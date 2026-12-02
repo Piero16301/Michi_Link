@@ -3,7 +3,7 @@ import 'package:shimmer/shimmer.dart';
 
 /// Shimmer placeholder for a history record card while loading
 class LoadingHistoryCard extends StatelessWidget {
-  const LoadingHistoryCard({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

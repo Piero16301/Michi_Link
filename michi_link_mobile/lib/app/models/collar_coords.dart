@@ -5,14 +5,10 @@ import 'package:equatable/equatable.dart';
 /// {@endtemplate}
 class CollarCoords extends Equatable {
   /// {@macro collar_coords}
-  const CollarCoords({
-    required this.altM,
-    required this.lat,
-    required this.lon,
-  });
+  const new({required this.altM, required this.lat, required this.lon});
 
   /// Creates an instance of [CollarCoords] from a [Map]
-  factory CollarCoords.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     final rawLat = (json['lat'] as num?)?.toDouble() ?? 0.0;
     final rawLon = (json['lon'] as num?)?.toDouble() ?? 0.0;
     final rawAlt = (json['alt_m'] as num?)?.toDouble() ?? 0.0;

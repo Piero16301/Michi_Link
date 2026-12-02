@@ -8,11 +8,7 @@ import 'package:michi_link_mobile/collars/collars.dart';
 import 'package:michi_link_mobile/l10n/l10n.dart';
 
 class EditCollarBottomSheet extends StatefulWidget {
-  const EditCollarBottomSheet({
-    required this.parentContext,
-    required this.collar,
-    super.key,
-  });
+  const new({required this.parentContext, required this.collar, super.key});
 
   final BuildContext parentContext;
   final CollarModel collar;
@@ -279,16 +275,15 @@ class EditCollarBottomSheetState extends State<EditCollarBottomSheet> {
                                   );
 
                               Navigator.pop(context);
-                              ScaffoldMessenger.of(
-                                widget.parentContext,
-                              ).showSnackBar(
-                                SnackBar(
-                                  content: Text(
-                                    l10n.collarsCardUpdated(updatedName),
-                                  ),
-                                  behavior: SnackBarBehavior.floating,
-                                ),
-                              );
+                              ScaffoldMessenger.of(widget.parentContext)
+                                  .showSnackBar(
+                                    SnackBar(
+                                      content: Text(
+                                        l10n.collarsCardUpdated(updatedName),
+                                      ),
+                                      behavior: SnackBarBehavior.floating,
+                                    ),
+                                  );
                             }
                           : null,
                       label: l10n.collarsUpdateData,

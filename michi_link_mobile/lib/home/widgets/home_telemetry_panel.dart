@@ -9,7 +9,7 @@ import 'package:michi_link_mobile/home/home.dart';
 import 'package:michi_link_mobile/l10n/l10n.dart';
 
 class HomeTelemetryPanel extends StatelessWidget {
-  const HomeTelemetryPanel({required this.collar, super.key});
+  const new({required this.collar, super.key});
 
   final CollarModel collar;
 

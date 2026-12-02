@@ -61,6 +61,6 @@ enum AppRoute {
   notifications('notifications/:deviceId'),
   history('history/:deviceId');
 
-  const AppRoute(this.path);
+  new(this.path);
   final String path;
 }

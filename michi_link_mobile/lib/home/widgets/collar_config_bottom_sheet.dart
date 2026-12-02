@@ -6,11 +6,7 @@ import 'package:michi_link_mobile/app/app.dart';
 import 'package:michi_link_mobile/l10n/l10n.dart';
 
 class CollarConfigBottomSheet extends StatefulWidget {
-  const CollarConfigBottomSheet({
-    required this.parentContext,
-    required this.collar,
-    super.key,
-  });
+  const new({required this.parentContext, required this.collar, super.key});
 
   final BuildContext parentContext;
   final CollarModel collar;
@@ -419,9 +415,8 @@ class _CollarConfigBottomSheetState extends State<CollarConfigBottomSheet> {
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
-                                      Locale(
-                                        _selectedNotifLanguage,
-                                      ).localizedName(context),
+                                      Locale(_selectedNotifLanguage)
+                                          .localizedName(context),
                                       style: textTheme.bodySmall?.copyWith(
                                         color: colorScheme.onSurfaceVariant,
                                       ),

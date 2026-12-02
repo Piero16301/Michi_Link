@@ -36,13 +36,14 @@ void main() {
           selectedCollarId: 'COLLAR_1',
         );
 
-      expect(methodCalls, hasLength(1));
-      expect(methodCalls.first.method, 'syncCollars');
-      expect(methodCalls.first.arguments, <String, dynamic>{
-        'collars': ['COLLAR_1', 'COLLAR_2'],
-        'selectedCollarId': 'COLLAR_1',
-      });
-    });
+        expect(methodCalls, hasLength(1));
+        expect(methodCalls.first.method, 'syncCollars');
+        expect(methodCalls.first.arguments, <String, dynamic>{
+          'collars': ['COLLAR_1', 'COLLAR_2'],
+          'selectedCollarId': 'COLLAR_1',
+        });
+      },
+    );
 
     test('notifyCollarAdded sends added collar and updated list', () async {
       await service.notifyCollarAdded(
@@ -80,9 +81,7 @@ void main() {
 
       expect(methodCalls, hasLength(1));
       expect(methodCalls.first.method, 'notifyLanguageChanged');
-      expect(methodCalls.first.arguments, <String, dynamic>{
-        'language': 'en',
-      });
+      expect(methodCalls.first.arguments, <String, dynamic>{'language': 'en'});
     });
   });
 }

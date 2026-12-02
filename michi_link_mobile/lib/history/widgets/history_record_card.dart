@@ -5,7 +5,7 @@ import 'package:michi_link_mobile/app/app.dart';
 import 'package:michi_link_mobile/l10n/l10n.dart';
 
 class HistoryRecordCard extends StatelessWidget {
-  const HistoryRecordCard({
+  const new({
     required this.record,
     this.isSelected = false,
     this.onTap,
@@ -232,7 +232,7 @@ class HistoryRecordCard extends StatelessWidget {
 }
 
 class _MetricChip extends StatelessWidget {
-  const _MetricChip({
+  const new({
     required this.icon,
     required this.text,
     required this.colorScheme,

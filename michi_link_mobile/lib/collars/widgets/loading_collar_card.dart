@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shimmer/shimmer.dart';
 
 class LoadingCollarCard extends StatelessWidget {
-  const LoadingCollarCard({required this.deviceId, super.key});
+  const new({required this.deviceId, super.key});
 
   final String deviceId;
 

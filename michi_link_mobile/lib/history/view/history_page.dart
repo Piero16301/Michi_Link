@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:michi_link_mobile/history/history.dart';
 
 class HistoryPage extends StatelessWidget {
-  const HistoryPage({required this.deviceId, super.key});
+  const new({required this.deviceId, super.key});
 
   final String deviceId;
 

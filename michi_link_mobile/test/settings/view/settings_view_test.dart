@@ -9,7 +9,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../helpers/pump_app.dart';
 
-class MockAppCubit extends MockCubit<AppState> implements AppCubit {}
+class MockAppCubit extends MockCubit<AppState> implements AppCubit;
 
 void main() {
   setUpAll(() {
@@ -32,21 +32,17 @@ void main() {
 
       appCubit = MockAppCubit();
       when(() => appCubit.state).thenReturn(const AppState());
-      when(
-        () => appCubit.stream,
-      ).thenAnswer((_) => Stream.value(const AppState()));
-      when(
-        () => appCubit.changeTheme(theme: any(named: 'theme')),
-      ).thenAnswer((_) async {});
-      when(
-        () => appCubit.changeBaseColor(baseColor: any(named: 'baseColor')),
-      ).thenAnswer((_) async {});
+      when(() => appCubit.stream)
+          .thenAnswer((_) => Stream.value(const AppState()));
+      when(() => appCubit.changeTheme(theme: any(named: 'theme')))
+          .thenAnswer((_) async {});
+      when(() => appCubit.changeBaseColor(baseColor: any(named: 'baseColor')))
+          .thenAnswer((_) async {});
       when(
         () => appCubit.changeFontFamily(fontFamily: any(named: 'fontFamily')),
       ).thenAnswer((_) async {});
-      when(
-        () => appCubit.changeLanguage(language: any(named: 'language')),
-      ).thenAnswer((_) async {});
+      when(() => appCubit.changeLanguage(language: any(named: 'language')))
+          .thenAnswer((_) async {});
     });
 
     testWidgets('renders all settings groups and tiles', (tester) async {

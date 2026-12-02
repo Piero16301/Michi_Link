@@ -16,7 +16,7 @@ import 'package:michi_link_mobile/l10n/l10n.dart';
 enum _SelectedMarkerType { none, cat, base }
 
 class HomeMapView extends StatefulWidget {
-  const HomeMapView({required this.collar, this.onHistoryPressed, super.key});
+  const new({required this.collar, this.onHistoryPressed, super.key});
 
   final CollarModel collar;
   final VoidCallback? onHistoryPressed;

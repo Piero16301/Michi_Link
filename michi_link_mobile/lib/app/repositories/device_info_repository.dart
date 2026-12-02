@@ -1,3 +1,5 @@
+import 'dart:io' as io;
+
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:expressive_kit/expressive_kit.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -27,7 +29,7 @@ class MockDeviceInfoRepository implements DeviceInfoRepository {
 }
 
 class PlusDeviceInfoRepository implements DeviceInfoRepository {
-  PlusDeviceInfoRepository({DeviceInfoPlugin? deviceInfoPlugin})
+  new({DeviceInfoPlugin? deviceInfoPlugin})
     : _deviceInfoPlugin = deviceInfoPlugin ?? DeviceInfoPlugin();
 
   final DeviceInfoPlugin _deviceInfoPlugin;
@@ -48,16 +50,19 @@ class PlusDeviceInfoRepository implements DeviceInfoRepository {
   AppDeviceInfo get deviceInfo {
     return AppDeviceInfo(
       id: _androidInfo.id,
+      platform: 'wearos',
       versionRelease: _androidInfo.version.release,
-      sdkInt: _androidInfo.version.sdkInt,
+      osBuild: _androidInfo.version.sdkInt,
       securityPatch: _androidInfo.version.securityPatch,
       model: _androidInfo.model,
       brand: _androidInfo.brand,
+      architecture: _androidInfo.supportedAbis.firstOrNull,
+      processor: _androidInfo.hardware,
+      cpuCores: io.Platform.numberOfProcessors,
+      physicalRamMb: _androidInfo.physicalRamSize,
+      availableRamMb: _androidInfo.availableRamSize,
       isLowRamDevice: _androidInfo.isLowRamDevice,
       isPhysicalDevice: _androidInfo.isPhysicalDevice,
-      processor: _androidInfo.hardware,
-      physicalRamSize: _androidInfo.physicalRamSize,
-      availableRamSize: _androidInfo.availableRamSize,
     );
   }
 

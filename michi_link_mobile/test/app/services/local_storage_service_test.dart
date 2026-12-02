@@ -4,7 +4,7 @@ import 'package:michi_link_mobile/app/app.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockLocalStorageRepositoryInternal extends Mock
-    implements LocalStorageRepository {}
+    implements LocalStorageRepository;
 
 void main() {
   group('LocalStorageService', () {
@@ -46,24 +46,21 @@ void main() {
     });
 
     test('saveBaseColor and getBaseColor delegate to repository', () {
-      when(
-        () => repository.saveBaseColor(baseColor: Colors.purple),
-      ).thenReturn(null);
+      when(() => repository.saveBaseColor(baseColor: Colors.purple))
+          .thenReturn(null);
       when(() => repository.getBaseColor()).thenReturn(Colors.purple);
 
       service.saveBaseColor(baseColor: Colors.purple);
-      verify(
-        () => repository.saveBaseColor(baseColor: Colors.purple),
-      ).called(1);
+      verify(() => repository.saveBaseColor(baseColor: Colors.purple))
+          .called(1);
 
       expect(service.getBaseColor(), Colors.purple);
       verify(() => repository.getBaseColor()).called(1);
     });
 
     test('saveFontFamily and getFontFamily delegate to repository', () {
-      when(
-        () => repository.saveFontFamily(fontFamily: 'Roboto'),
-      ).thenReturn(null);
+      when(() => repository.saveFontFamily(fontFamily: 'Roboto'))
+          .thenReturn(null);
       when(() => repository.getFontFamily()).thenReturn('Roboto');
 
       service.saveFontFamily(fontFamily: 'Roboto');
@@ -79,9 +76,8 @@ void main() {
         final collars = ['COLLAR_1', 'COLLAR_2'];
         when(() => repository.saveCollars(collars: collars)).thenReturn(null);
         when(() => repository.getCollars()).thenReturn(collars);
-        when(
-          () => repository.getCollarsStream(),
-        ).thenAnswer((_) => Stream.value(collars));
+        when(() => repository.getCollarsStream())
+            .thenAnswer((_) => Stream.value(collars));
 
         service.saveCollars(collars: collars);
         verify(() => repository.saveCollars(collars: collars)).called(1);
@@ -95,18 +91,15 @@ void main() {
     );
 
     test('saveSelectedCollarId, getSelectedCollarId and stream delegate', () {
-      when(
-        () => repository.saveSelectedCollarId(deviceId: 'COLLAR_1'),
-      ).thenReturn(null);
+      when(() => repository.saveSelectedCollarId(deviceId: 'COLLAR_1'))
+          .thenReturn(null);
       when(() => repository.getSelectedCollarId()).thenReturn('COLLAR_1');
-      when(
-        () => repository.getSelectedCollarIdStream(),
-      ).thenAnswer((_) => Stream.value('COLLAR_1'));
+      when(() => repository.getSelectedCollarIdStream())
+          .thenAnswer((_) => Stream.value('COLLAR_1'));
 
       service.saveSelectedCollarId(deviceId: 'COLLAR_1');
-      verify(
-        () => repository.saveSelectedCollarId(deviceId: 'COLLAR_1'),
-      ).called(1);
+      verify(() => repository.saveSelectedCollarId(deviceId: 'COLLAR_1'))
+          .called(1);
 
       expect(service.getSelectedCollarId(), 'COLLAR_1');
       verify(() => repository.getSelectedCollarId()).called(1);

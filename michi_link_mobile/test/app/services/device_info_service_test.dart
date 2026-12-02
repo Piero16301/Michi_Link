@@ -5,11 +5,11 @@ import 'package:michi_link_mobile/app/app.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockDeviceInfoRepositoryInternal extends Mock
-    implements DeviceInfoRepository {}
+    implements DeviceInfoRepository;
 
-class MockPerformanceService extends Mock implements PerformanceService {}
+class MockPerformanceService extends Mock implements PerformanceService;
 
-class MockTrace extends Mock implements Trace {}
+class MockTrace extends Mock implements Trace;
 
 void main() {
   group('DeviceInfoService', () {
@@ -39,9 +39,8 @@ void main() {
       'initialize starts trace, delegates to repository, and stops trace',
       () async {
         final trace = MockTrace();
-        when(
-          () => performance.startTrace('device_info_service_initialization'),
-        ).thenReturn(trace);
+        when(() => performance.startTrace('device_info_service_initialization'))
+            .thenReturn(trace);
         when(() => repository.initialize()).thenAnswer((_) async {});
         when(() => performance.stopTrace(trace)).thenReturn(null);
 

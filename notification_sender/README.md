@@ -1,30 +1,29 @@
-# 🐱 MichiLink - Enviador de Notificaciones de Prueba
+# Michi Link Notification Sender (`notification_sender`)
 
-Herramienta en Node.js para enviar notificaciones push de prueba a la aplicación móvil MichiLink vía **Firebase Cloud Messaging (FCM)**.
-
-Permite enviar notificaciones tanto a **Topics** (collares específicos) como a **Tokens directos** (dispositivos específicos), soportando las 3 severidades de la aplicación (`CRITICAL`, `WARNING`, `INFO`).
+Standalone **Node.js** CLI utility for dispatching test push notifications to `michi_link_mobile` and `michi_link_wearos` via **Firebase Cloud Messaging (FCM)** using the **Firebase Admin SDK**. Supports targeting **Topics** (collar IDs) or **Direct Device Tokens** across all three notification severity channels (`CRITICAL`, `WARNING`, `INFO`).
 
 ---
 
-## 🚀 Requisitos Previos
+## Internal Architecture
 
-1. Tener instalado **Node.js** (versión 18 o superior).
-2. Descargar la clave de cuenta de servicio de Firebase:
-   - Ingresa a la [Consola de Firebase](https://console.firebase.google.com/).
-   - Selecciona el proyecto **michi-link**.
-   - Dirígete a **Configuración del proyecto (⚙️)** > pestaña **Cuentas de servicio**.
-   - Haz clic en **Generar nueva clave privada**.
-   - Guarda el archivo descargado dentro de esta carpeta con el nombre exacto:
-     ```
-     serviceAccountKey.json
-     ```
-   *(Nota: `serviceAccountKey.json` está en `.gitignore` para no subir credenciales al repositorio).*
+```mermaid
+flowchart TB
+    CLI["index.js CLI Entrypoint\n• Interactive Mode (readline)\n• Direct CLI Flags (--topic, --token, --severity)"]
+    AUTH["initFirebase()\n1. serviceAccountKey.json\n2. GOOGLE_APPLICATION_CREDENTIALS\n3. Application Default Credentials (ADC)"]
+    CFG["SEVERITY_CONFIG\n• CRITICAL → michi_critical_channel (max)\n• WARNING  → michi_warning_channel (high)\n• INFO     → michi_info_channel (default)"]
+    FCM["Firebase Admin Messaging\nadmin.messaging().send()"]
+
+    CLI --> AUTH --> FCM
+    CLI --> CFG --> FCM
+```
 
 ---
 
-## 📦 Instalación
+## Prerequisites & Installation
 
-Desde la terminal, entra a esta carpeta e instala las dependencias:
+1. Install **Node.js** (`>= 18.0`).
+2. Obtain a Firebase service account private key from **Firebase Console → Project Settings → Service Accounts → Generate new private key**, and save it as `notification_sender/serviceAccountKey.json` (ignored by Git) or set `GOOGLE_APPLICATION_CREDENTIALS`.
+3. Install dependencies:
 
 ```bash
 cd notification_sender
@@ -33,57 +32,47 @@ npm install
 
 ---
 
-## 🎮 Modos de Uso
+## Usage Modes
 
-### 1. Modo Interactivo (Recomendado)
-
-Ejecuta el siguiente comando para abrir el menú paso a paso en tu terminal:
+### 1. Interactive Mode (Recommended)
 
 ```bash
 npm start
 ```
 
-El script te preguntará:
-1. Si deseas enviar por **Topic** (Collar) o por **Token** (Dispositivo).
-2. El Topic (por ejemplo: `COLLAR_9E2B4A1F8C3D2E5A`) o el Token FCM.
-3. La severidad de la alerta:
-   - `[1] CRITICAL` (Alerta roja en `michi_critical_channel`, máxima prioridad y sonido)
-   - `[2] WARNING`  (Advertencia amarilla en `michi_warning_channel`, prioridad alta)
-   - `[3] INFO`     (Informativo azul en `michi_info_channel`, prioridad normal)
-4. Si deseas usar el título/cuerpo predeterminado o redactar uno propio.
+Prompts step-by-step for:
+1. Target type: **Topic** (Collar ID, e.g. `COLLAR_9E2B4A1F8C3D2E5A`) or **Device Token**.
+2. Severity level:
+   - `[1] CRITICAL` (`michi_critical_channel`, max priority & alarm sound)
+   - `[2] WARNING` (`michi_warning_channel`, high priority)
+   - `[3] INFO` (`michi_info_channel`, normal priority)
+3. Default template or custom title/body text.
+
+### 2. Direct CLI Mode
+
+- **Send by Topic (Collar):**
+  ```bash
+  node index.js --topic=COLLAR_9E2B4A1F8C3D2E5A --severity=CRITICAL
+  ```
+- **Send by Device Token:**
+  ```bash
+  node index.js --token=YOUR_FCM_TOKEN --severity=WARNING --device-id=COLLAR_9E2B4A1F8C3D2E5A
+  ```
+- **Send with Custom Title and Body:**
+  ```bash
+  node index.js --topic=COLLAR_9E2B4A1F8C3D2E5A --severity=INFO --title="Michi is home" --body="Michi returned to the safe zone."
+  ```
+- **Show CLI Help:**
+  ```bash
+  node index.js --help
+  ```
 
 ---
 
-### 2. Modo Directo por Línea de Comandos (CLI)
+## Mobile App Behavior
 
-También puedes disparar notificaciones directamente sin interacción pasando argumentos:
-
-#### Enviar por Topic (Collar):
-```bash
-node index.js --topic=COLLAR_9E2B4A1F8C3D2E5A --severity=CRITICAL
-```
-
-#### Enviar por Token de dispositivo:
-```bash
-node index.js --token=tu_fcm_token_aqui --severity=WARNING --device-id=COLLAR_9E2B4A1F8C3D2E5A
-```
-
-#### Enviar con título y cuerpo personalizados:
-```bash
-node index.js --topic=COLLAR_9E2B4A1F8C3D2E5A --severity=INFO --title="¡Michi almorzó!" --body="Michi comió sus croquetas a tiempo."
-```
-
-#### Ver ayuda de parámetros:
-```bash
-node index.js --help
-```
-
----
-
-## 📲 Comportamiento en la App Móvil
-
-| Estado de la App | Comportamiento |
+| App State | Behavior |
 | :--- | :--- |
-| **Abierta (Primer plano)** | Se procesa con `flutter_local_notifications` y aparece el banner emergente en la parte superior con sonido y vibración. |
-| **Segundo plano / Cerrada** | El sistema operativo muestra la notificación en la barra de estado según el canal configurado. |
-| **Al tocar la notificación** | Redirige automáticamente a la pantalla de historial y alertas del collar correspondiente (`device_id`). |
+| **Foreground** | Handled by `flutter_local_notifications`, displaying a heads-up banner with sound and vibration. |
+| **Background / Terminated** | Displayed by the OS in the system notification tray using the configured Android/iOS channel. |
+| **On Tap** | Deep-links directly to the alerts/history screen for the matching `device_id`. |

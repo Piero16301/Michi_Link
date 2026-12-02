@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:michi_link_mobile/app/app.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockCrashRepositoryInternal extends Mock implements CrashRepository {}
+class MockCrashRepositoryInternal extends Mock implements CrashRepository;
 
 void main() {
   group('CrashService', () {

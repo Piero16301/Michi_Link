@@ -11,7 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:michi_link_mobile/app/app.dart';
 
 class NotificationService {
-  NotificationService({
+  new({
     required NotificationRepository notificationRepository,
     DatabaseService? databaseService,
     DeviceInfoService? deviceInfoService,

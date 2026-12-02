@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:michi_link_mobile/app/app.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockAnalyticsRepository extends Mock implements AnalyticsRepository {}
+class MockAnalyticsRepository extends Mock implements AnalyticsRepository;
 
 void main() {
   group('AnalyticsService', () {
@@ -39,9 +39,8 @@ void main() {
 
       service.setCurrentScreen(screenName: 'HomeScreen');
 
-      verify(
-        () => repository.setCurrentScreen(screenName: 'HomeScreen'),
-      ).called(1);
+      verify(() => repository.setCurrentScreen(screenName: 'HomeScreen'))
+          .called(1);
     });
   });
 }

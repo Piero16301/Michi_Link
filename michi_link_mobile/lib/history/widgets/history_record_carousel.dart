@@ -5,7 +5,7 @@ import 'package:michi_link_mobile/app/app.dart';
 import 'package:michi_link_mobile/l10n/l10n.dart';
 
 class HistoryRecordCarousel extends StatefulWidget {
-  const HistoryRecordCarousel({
+  const new({
     required this.records,
     required this.onClose,
     required this.onRecordSelected,
@@ -94,7 +94,7 @@ class _HistoryRecordCarouselState extends State<HistoryRecordCarousel> {
 }
 
 class _RecordCarouselCardItem extends StatelessWidget {
-  const _RecordCarouselCardItem({
+  const new({
     required this.record,
     required this.index,
     required this.totalCount,
@@ -339,7 +339,7 @@ class _RecordCarouselCardItem extends StatelessWidget {
 }
 
 class _AttributePill extends StatelessWidget {
-  const _AttributePill({required this.icon, required this.text});
+  const new({required this.icon, required this.text});
 
   final List<List<dynamic>> icon;
   final String text;

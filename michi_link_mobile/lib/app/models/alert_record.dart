@@ -7,7 +7,7 @@ import 'package:michi_link_mobile/app/app.dart';
 /// {@endtemplate}
 class AlertRecord extends Equatable {
   /// {@macro alert_record}
-  const AlertRecord({
+  const new({
     required this.id,
     required this.severity,
     required this.type,
@@ -17,7 +17,7 @@ class AlertRecord extends Equatable {
   });
 
   /// Creates an instance of [AlertRecord] from a [Map]
-  factory AlertRecord.fromJson(Map<String, dynamic> json, {String? id}) {
+  factory fromJson(Map<String, dynamic> json, {String? id}) {
     return AlertRecord(
       id: id ?? '',
       severity: AlertSeverity.fromString(json['severity'] as String?),

@@ -9,7 +9,7 @@ import 'package:michi_link_mobile/notifications/notifications.dart';
 import 'package:michi_link_mobile/settings/settings.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockGoRouterState extends Mock implements GoRouterState {}
+class MockGoRouterState extends Mock implements GoRouterState;
 
 void main() {
   group('AppRoute', () {

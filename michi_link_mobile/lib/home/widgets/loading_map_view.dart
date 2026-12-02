@@ -4,7 +4,7 @@ import 'package:michi_link_mobile/home/home.dart';
 import 'package:shimmer/shimmer.dart';
 
 class LoadingMapView extends StatelessWidget {
-  const LoadingMapView({this.deviceId, super.key});
+  const new({this.deviceId, super.key});
 
   final String? deviceId;
 

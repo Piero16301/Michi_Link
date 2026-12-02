@@ -9,7 +9,7 @@ import 'package:michi_link_mobile/l10n/l10n.dart';
 import 'package:michi_link_mobile/notifications/notifications.dart';
 
 class NotificationsView extends StatelessWidget {
-  const NotificationsView({this.deviceId, super.key});
+  const new({this.deviceId, super.key});
 
   final String? deviceId;
 
@@ -28,7 +28,7 @@ class NotificationsView extends StatelessWidget {
 }
 
 class _NotificationsViewBody extends StatelessWidget {
-  const _NotificationsViewBody();
+  const new();
 
   @override
   Widget build(BuildContext context) {
@@ -208,20 +208,20 @@ extension _BuildContextReadOrNull on BuildContext {
   }
 }
 
-sealed class _NotificationListItem {}
+sealed class _NotificationListItem;
 
 class _DateHeaderItem extends _NotificationListItem {
-  _DateHeaderItem(this.date);
+  new(this.date);
   final DateTime date;
 }
 
 class _AlertCardItem extends _NotificationListItem {
-  _AlertCardItem(this.alert);
+  new(this.alert);
   final AlertRecord alert;
 }
 
 class _NotificationDateHeader extends StatelessWidget {
-  const _NotificationDateHeader({required this.date});
+  const new({required this.date});
 
   final DateTime date;
 

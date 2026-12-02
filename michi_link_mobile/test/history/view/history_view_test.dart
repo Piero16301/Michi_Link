@@ -14,12 +14,11 @@ import 'package:shimmer/shimmer.dart';
 
 import '../../helpers/helpers.dart';
 
-class MockGoRouter extends Mock implements GoRouter {}
+class MockGoRouter extends Mock implements GoRouter;
 
-class MockHistoryCubit extends MockCubit<HistoryState>
-    implements HistoryCubit {}
+class MockHistoryCubit extends MockCubit<HistoryState> implements HistoryCubit;
 
-class MockDatabaseService extends Mock implements DatabaseService {}
+class MockDatabaseService extends Mock implements DatabaseService;
 
 void main() {
   group('HistoryView', () {

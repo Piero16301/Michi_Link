@@ -4,7 +4,7 @@ import 'package:michi_link_mobile/app/app.dart';
 import 'package:michi_link_mobile/collars/collars.dart';
 
 class CollarCard extends StatelessWidget {
-  const CollarCard({required this.deviceId, super.key});
+  const new({required this.deviceId, super.key});
 
   final String deviceId;
 

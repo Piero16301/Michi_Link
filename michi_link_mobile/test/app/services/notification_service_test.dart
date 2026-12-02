@@ -8,32 +8,30 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:michi_link_mobile/app/app.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockNotificationRepository extends Mock
-    implements NotificationRepository {}
+class MockNotificationRepository extends Mock implements NotificationRepository;
 
-class MockDatabaseService extends Mock implements DatabaseService {}
+class MockDatabaseService extends Mock implements DatabaseService;
 
-class MockDeviceInfoService extends Mock implements DeviceInfoService {}
+class MockDeviceInfoService extends Mock implements DeviceInfoService;
 
-class MockLocalStorageService extends Mock implements LocalStorageService {}
+class MockLocalStorageService extends Mock implements LocalStorageService;
 
-class MockCrashService extends Mock implements CrashService {}
+class MockCrashService extends Mock implements CrashService;
 
-class MockAnalyticsService extends Mock implements AnalyticsService {}
+class MockAnalyticsService extends Mock implements AnalyticsService;
 
-class MockPerformanceService extends Mock implements PerformanceService {}
+class MockPerformanceService extends Mock implements PerformanceService;
 
 class MockFlutterLocalNotificationsPlugin extends Mock
-    implements FlutterLocalNotificationsPlugin {}
+    implements FlutterLocalNotificationsPlugin;
 
-class MockTrace extends Mock implements Trace {}
+class MockTrace extends Mock implements Trace;
 
-class FakeTrace extends Fake implements Trace {}
+class FakeTrace extends Fake implements Trace;
 
-class FakeInitializationSettings extends Fake
-    implements InitializationSettings {}
+class FakeInitializationSettings extends Fake implements InitializationSettings;
 
-class FakeNotificationDetails extends Fake implements NotificationDetails {}
+class FakeNotificationDetails extends Fake implements NotificationDetails;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -77,15 +75,12 @@ void main() {
 
       when(() => mockRepo.initialize()).thenAnswer((_) async {});
       when(() => mockRepo.token).thenReturn('token-123');
-      when(
-        () => mockRepo.onRegistered,
-      ).thenAnswer((_) => registeredController.stream);
-      when(
-        () => mockRepo.onMessage,
-      ).thenAnswer((_) => messageController.stream);
-      when(
-        () => mockRepo.onMessageOpenedApp,
-      ).thenAnswer((_) => messageOpenedAppController.stream);
+      when(() => mockRepo.onRegistered)
+          .thenAnswer((_) => registeredController.stream);
+      when(() => mockRepo.onMessage)
+          .thenAnswer((_) => messageController.stream);
+      when(() => mockRepo.onMessageOpenedApp)
+          .thenAnswer((_) => messageOpenedAppController.stream);
       when(() => mockRepo.getInitialMessage()).thenAnswer((_) async => null);
       when(() => mockRepo.subscribeToTopic(any())).thenAnswer((_) async {});
       when(() => mockRepo.unsubscribeFromTopic(any())).thenAnswer((_) async {});
@@ -124,9 +119,8 @@ void main() {
           ),
         ),
       ).thenAnswer((_) async => true);
-      when(
-        () => mockLocalNotifications.getNotificationAppLaunchDetails(),
-      ).thenAnswer((_) async => null);
+      when(() => mockLocalNotifications.getNotificationAppLaunchDetails())
+          .thenAnswer((_) async => null);
       when(
         () => mockLocalNotifications.show(
           id: any(named: 'id'),
@@ -163,24 +157,20 @@ void main() {
       await service.initialize();
 
       verify(() => mockRepo.initialize()).called(1);
-      verify(
-        () => mockRepo.subscribeToTopic(AppVariables.allDevicesTopic),
-      ).called(1);
-      verify(
-        () => mockRepo.subscribeToTopic(AppVariables.androidTopic),
-      ).called(1);
+      verify(() => mockRepo.subscribeToTopic(AppVariables.allDevicesTopic))
+          .called(1);
+      verify(() => mockRepo.subscribeToTopic(AppVariables.androidTopic))
+          .called(1);
       verify(
         () => mockDb.updateDeviceSettings(
           token: 'token-123',
           deviceInfo: any(named: 'deviceInfo'),
         ),
       ).called(1);
-      verify(
-        () => mockPerf.startTrace('notification_service_initialization'),
-      ).called(1);
-      verify(
-        () => mockPerf.stopTrace(mockTrace),
-      ).called(greaterThanOrEqualTo(1));
+      verify(() => mockPerf.startTrace('notification_service_initialization'))
+          .called(1);
+      verify(() => mockPerf.stopTrace(mockTrace))
+          .called(greaterThanOrEqualTo(1));
     });
 
     test('calling initialize multiple times returns the same future', () async {
@@ -268,9 +258,8 @@ void main() {
 
       await service.syncDeviceAndTopics('token-emu');
 
-      verify(
-        () => mockRepo.subscribeToTopic(AppVariables.allDevicesTopic),
-      ).called(1);
+      verify(() => mockRepo.subscribeToTopic(AppVariables.allDevicesTopic))
+          .called(1);
       verifyNever(() => mockRepo.subscribeToTopic(AppVariables.androidTopic));
     });
 

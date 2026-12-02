@@ -9,7 +9,7 @@ import 'package:michi_link_mobile/l10n/l10n.dart';
 import 'package:shimmer/shimmer.dart';
 
 class HistoryView extends StatelessWidget {
-  const HistoryView({this.deviceId, super.key});
+  const new({this.deviceId, super.key});
 
   final String? deviceId;
 
@@ -103,7 +103,7 @@ class HistoryView extends StatelessWidget {
 }
 
 class _HistoryStreamContent extends StatefulWidget {
-  const _HistoryStreamContent({
+  const new({
     required this.deviceId,
     required this.startDateTime,
     required this.endDateTime,

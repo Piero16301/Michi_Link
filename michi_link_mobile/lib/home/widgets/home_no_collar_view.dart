@@ -8,7 +8,7 @@ import 'package:michi_link_mobile/app/app.dart';
 import 'package:michi_link_mobile/l10n/l10n.dart';
 
 class HomeNoCollarView extends StatelessWidget {
-  const HomeNoCollarView({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {

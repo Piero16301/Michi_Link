@@ -3,7 +3,7 @@ part of 'notifications_cubit.dart';
 enum NotificationsStatus { initial, loading, success, failure }
 
 class NotificationsState extends Equatable {
-  const NotificationsState({
+  const new({
     this.deviceId = '',
     this.alerts = const [],
     this.status = NotificationsStatus.loading,

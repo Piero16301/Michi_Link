@@ -11,7 +11,7 @@ enum AlertSeverity {
   ),
   unknown('UNKNOWN', Colors.grey, HugeIcons.strokeRoundedHelpCircle);
 
-  const AlertSeverity(this.value, this.color, this.icon);
+  new(this.value, this.color, this.icon);
 
   final String value;
   final Color color;
@@ -47,7 +47,7 @@ enum AlertType {
   // Fallback para eventos no reconocidos
   unknown('UNKNOWN', isRecovery: false);
 
-  const AlertType(this.value, {required this.isRecovery});
+  new(this.value, {required this.isRecovery});
 
   final String value;
   final bool isRecovery;

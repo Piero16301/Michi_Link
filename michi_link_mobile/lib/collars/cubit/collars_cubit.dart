@@ -7,7 +7,7 @@ import 'package:michi_link_mobile/app/app.dart';
 part 'collars_state.dart';
 
 class CollarsCubit extends Cubit<CollarsState> {
-  CollarsCubit({
+  new({
     LocalStorageService? localStorage,
     DatabaseService? databaseService,
     NotificationService? notificationService,
@@ -21,7 +21,7 @@ class CollarsCubit extends Cubit<CollarsState> {
                  : null),
        );
 
-  CollarsCubit._({
+  new _({
     required LocalStorageService localStorage,
     required this._databaseService,
     required this._notificationService,
