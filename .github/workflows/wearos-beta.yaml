@@ -70,7 +70,7 @@ jobs:
           java-version: "21"
 
       - name: 🐘 Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       - name: 🧪 Run Unit Tests
         run: ./gradlew testDebugUnitTest
@@ -100,7 +100,7 @@ jobs:
           java-version: "21"
 
       - name: 🐘 Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       - name: 🔑 Decode Android Keystore
         run: echo "${{ secrets.ANDROID_KEYSTORE }}" | base64 --decode > ${{ env.KEYSTORE_PATH }}
