@@ -51,6 +51,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -105,6 +108,7 @@ fun MapScreen(
     collar: CollarModel?,
     hasLocationPermission: Boolean,
     onOpenCatsList: () -> Unit,
+    onClose: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -427,7 +431,27 @@ fun MapScreen(
             )
         }
 
-        // Bottom compact Material 3 Expressive pet status pill (or empty state pill)
+        // Bottom Center Floating Circular Button -> Exits the app (since GoogleMap consumes swipe-to-dismiss)
+        val closeDescription = stringResource(R.string.close_app)
+        Box(
+            modifier =
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 10.dp)
+                    .size(34.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xCC141A22))
+                    .semantics { contentDescription = closeDescription }
+                    .clickable(role = Role.Button, onClick = onClose),
+            contentAlignment = Alignment.Center,
+        ) {
+            CloseIcon(
+                color = Color.White,
+                modifier = Modifier.size(15.dp),
+            )
+        }
+
+        // Bottom compact Material 3 Expressive pet status pill (positioned above the close button)
         if (collar != null && showPetCallout) {
             val maxBottomPillWidth = (LocalConfiguration.current.screenWidthDp * 0.65f).dp
             PetStatusBottomPill(
@@ -436,7 +460,7 @@ fun MapScreen(
                 modifier =
                     Modifier
                         .align(Alignment.BottomCenter)
-                        .padding(bottom = 16.dp)
+                        .padding(bottom = 52.dp)
                         .widthIn(max = maxBottomPillWidth),
             )
         }
@@ -610,6 +634,37 @@ private fun PetsListMenuIcon(
             topLeft = Offset(w * 0.26f, h * 0.46f),
             size = androidx.compose.ui.geometry.Size(w * 0.48f, h * 0.36f),
             style = Stroke(width = stroke),
+        )
+    }
+}
+
+/**
+ * Draws a crisp circular close ("X") icon matching the Google Maps Wear OS button style.
+ */
+@Composable
+private fun CloseIcon(
+    color: Color,
+    modifier: Modifier = Modifier,
+) {
+    Canvas(modifier = modifier) {
+        val w = size.width
+        val h = size.height
+        val inset = w * 0.16f
+        val stroke = w * 0.11f
+
+        drawLine(
+            color = color,
+            start = Offset(inset, inset),
+            end = Offset(w - inset, h - inset),
+            strokeWidth = stroke,
+            cap = StrokeCap.Round,
+        )
+        drawLine(
+            color = color,
+            start = Offset(w - inset, inset),
+            end = Offset(inset, h - inset),
+            strokeWidth = stroke,
+            cap = StrokeCap.Round,
         )
     }
 }

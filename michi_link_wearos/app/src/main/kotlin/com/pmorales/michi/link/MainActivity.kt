@@ -85,6 +85,7 @@ class MainActivity : ComponentActivity() {
             MichiWearApp(
                 viewModel = viewModel,
                 hasLocationPermission = hasLocationPermission,
+                onExitApp = { finish() },
             )
         }
     }

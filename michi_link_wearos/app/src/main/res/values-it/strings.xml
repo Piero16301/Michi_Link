@@ -12,6 +12,7 @@
     <string name="distance_from_base">%1$d m da casa</string>
     <string name="center_on_cat">Centra sull\'animale</string>
     <string name="open_pets_list">I Miei Animali</string>
+    <string name="close_app">Chiudi app</string>
     <string name="base_station_title">Stazione base</string>
     <string name="sync_from_phone">Sincronizza con lo smartphone</string>
     <string name="cat_breed_default">Predefinito</string>

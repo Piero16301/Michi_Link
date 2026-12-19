@@ -27,6 +27,7 @@ object WearRoutes {
 fun MichiWearApp(
     viewModel: MichiWearViewModel,
     hasLocationPermission: Boolean,
+    onExitApp: () -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val navController = rememberSwipeDismissableNavController()
@@ -64,6 +65,7 @@ fun MichiWearApp(
                                         launchSingleTop = true
                                     }
                                 },
+                                onClose = onExitApp,
                             )
                         }
 
