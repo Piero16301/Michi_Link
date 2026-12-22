@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:michi_link_mobile/app/app.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockAnalyticsService extends Mock implements AnalyticsService {}
+class MockAnalyticsService extends Mock implements AnalyticsService;
 
 void main() {
   group('AppRouteObserver', () {
@@ -23,9 +23,8 @@ void main() {
 
       observer.didPush(route, null);
 
-      verify(
-        () => analyticsService.setCurrentScreen(screenName: 'home'),
-      ).called(1);
+      verify(() => analyticsService.setCurrentScreen(screenName: 'home'))
+          .called(1);
     });
 
     test(
@@ -42,9 +41,8 @@ void main() {
 
         observer.didPop(currentRoute, previousRoute);
 
-        verify(
-          () => analyticsService.setCurrentScreen(screenName: 'home'),
-        ).called(1);
+        verify(() => analyticsService.setCurrentScreen(screenName: 'home'))
+            .called(1);
       },
     );
 
@@ -60,9 +58,8 @@ void main() {
 
       observer.didRemove(currentRoute, previousRoute);
 
-      verify(
-        () => analyticsService.setCurrentScreen(screenName: 'home'),
-      ).called(1);
+      verify(() => analyticsService.setCurrentScreen(screenName: 'home'))
+          .called(1);
     });
 
     test('didReplace sends screen view for newRoute', () {
@@ -73,9 +70,8 @@ void main() {
 
       observer.didReplace(newRoute: newRoute);
 
-      verify(
-        () => analyticsService.setCurrentScreen(screenName: 'new_screen'),
-      ).called(1);
+      verify(() => analyticsService.setCurrentScreen(screenName: 'new_screen'))
+          .called(1);
     });
 
     test('didChangeTop sends screen view for topRoute', () {
@@ -86,9 +82,8 @@ void main() {
 
       observer.didChangeTop(topRoute, null);
 
-      verify(
-        () => analyticsService.setCurrentScreen(screenName: 'top_screen'),
-      ).called(1);
+      verify(() => analyticsService.setCurrentScreen(screenName: 'top_screen'))
+          .called(1);
     });
   });
 }

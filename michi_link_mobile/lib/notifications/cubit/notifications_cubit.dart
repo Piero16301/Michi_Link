@@ -7,13 +7,11 @@ import 'package:michi_link_mobile/app/app.dart';
 part 'notifications_state.dart';
 
 class NotificationsCubit extends Cubit<NotificationsState> {
-  NotificationsCubit({
-    required String collarId,
-    DatabaseService? databaseService,
-  }) : _databaseService = databaseService ?? getIt<DatabaseService>(),
-       super(NotificationsState(collarId: collarId)) {
+  new({required String deviceId, DatabaseService? databaseService})
+    : _databaseService = databaseService ?? getIt<DatabaseService>(),
+      super(NotificationsState(deviceId: deviceId)) {
     _alertsSubscription = _databaseService
-        .getAlertRecordsStream(collarId: collarId)
+        .getAlertRecordsStream(deviceId: deviceId)
         .listen(
           _onAlertsChanged,
           onError: (_) =>

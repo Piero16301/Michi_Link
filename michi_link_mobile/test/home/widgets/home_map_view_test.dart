@@ -11,13 +11,13 @@ import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 import '../../helpers/helpers.dart';
 
-class MockGoogleMapController extends Mock implements GoogleMapController {}
+class MockGoogleMapController extends Mock implements GoogleMapController;
 
-class FakeCameraUpdate extends Fake implements CameraUpdate {}
+class FakeCameraUpdate extends Fake implements CameraUpdate;
 
 class MockGeolocatorPlatform extends Mock
     with MockPlatformInterfaceMixin
-    implements GeolocatorPlatform {}
+    implements GeolocatorPlatform;
 
 void main() {
   setUpAll(() {
@@ -126,9 +126,8 @@ void main() {
       final controller = MockGoogleMapController();
       when(() => controller.animateCamera(any())).thenAnswer((_) async {});
       when(() => controller.moveCamera(any())).thenAnswer((_) async {});
-      when(
-        () => controller.getScreenCoordinate(any()),
-      ).thenAnswer((_) async => const ScreenCoordinate(x: 150, y: 250));
+      when(() => controller.getScreenCoordinate(any()))
+          .thenAnswer((_) async => const ScreenCoordinate(x: 150, y: 250));
 
       await tester.pumpApp(Scaffold(body: HomeMapView(collar: collar)));
 
@@ -160,9 +159,8 @@ void main() {
       final controller = MockGoogleMapController();
       when(() => controller.animateCamera(any())).thenAnswer((_) async {});
       when(() => controller.moveCamera(any())).thenAnswer((_) async {});
-      when(
-        () => controller.getScreenCoordinate(any()),
-      ).thenAnswer((_) async => const ScreenCoordinate(x: 150, y: 250));
+      when(() => controller.getScreenCoordinate(any()))
+          .thenAnswer((_) async => const ScreenCoordinate(x: 150, y: 250));
 
       await tester.pumpApp(Scaffold(body: HomeMapView(collar: collar)));
 
@@ -279,12 +277,10 @@ void main() {
       GeolocatorPlatform.instance = mockGeolocator;
       addTearDown(() => GeolocatorPlatform.instance = originalPlatform);
 
-      when(
-        mockGeolocator.isLocationServiceEnabled,
-      ).thenAnswer((_) async => false);
-      when(
-        mockGeolocator.checkPermission,
-      ).thenAnswer((_) async => LocationPermission.denied);
+      when(mockGeolocator.isLocationServiceEnabled)
+          .thenAnswer((_) async => false);
+      when(mockGeolocator.checkPermission)
+          .thenAnswer((_) async => LocationPermission.denied);
       when(mockGeolocator.openLocationSettings).thenAnswer((_) async => true);
 
       await tester.pumpApp(Scaffold(body: HomeMapView(collar: collar)));
@@ -315,12 +311,10 @@ void main() {
         GeolocatorPlatform.instance = mockGeolocator;
         addTearDown(() => GeolocatorPlatform.instance = originalPlatform);
 
-        when(
-          mockGeolocator.isLocationServiceEnabled,
-        ).thenAnswer((_) async => true);
-        when(
-          mockGeolocator.checkPermission,
-        ).thenAnswer((_) async => LocationPermission.deniedForever);
+        when(mockGeolocator.isLocationServiceEnabled)
+            .thenAnswer((_) async => true);
+        when(mockGeolocator.checkPermission)
+            .thenAnswer((_) async => LocationPermission.deniedForever);
         when(mockGeolocator.openAppSettings).thenAnswer((_) async => true);
 
         await tester.pumpApp(Scaffold(body: HomeMapView(collar: collar)));
@@ -352,15 +346,12 @@ void main() {
       GeolocatorPlatform.instance = mockGeolocator;
       addTearDown(() => GeolocatorPlatform.instance = originalPlatform);
 
-      when(
-        mockGeolocator.isLocationServiceEnabled,
-      ).thenAnswer((_) async => true);
-      when(
-        mockGeolocator.checkPermission,
-      ).thenAnswer((_) async => LocationPermission.denied);
-      when(
-        mockGeolocator.requestPermission,
-      ).thenAnswer((_) async => LocationPermission.deniedForever);
+      when(mockGeolocator.isLocationServiceEnabled)
+          .thenAnswer((_) async => true);
+      when(mockGeolocator.checkPermission)
+          .thenAnswer((_) async => LocationPermission.denied);
+      when(mockGeolocator.requestPermission)
+          .thenAnswer((_) async => LocationPermission.deniedForever);
 
       await tester.pumpApp(Scaffold(body: HomeMapView(collar: collar)));
       await tester.pumpAndSettle();
@@ -387,9 +378,8 @@ void main() {
         final controller = MockGoogleMapController();
         when(() => controller.animateCamera(any())).thenAnswer((_) async {});
         when(() => controller.moveCamera(any())).thenAnswer((_) async {});
-        when(
-          () => controller.getScreenCoordinate(any()),
-        ).thenAnswer((_) async => const ScreenCoordinate(x: 150, y: 250));
+        when(() => controller.getScreenCoordinate(any()))
+            .thenAnswer((_) async => const ScreenCoordinate(x: 150, y: 250));
 
         final position = Position(
           latitude: -12.0460,
@@ -404,23 +394,19 @@ void main() {
           speedAccuracy: 0,
         );
 
-        when(
-          mockGeolocator.isLocationServiceEnabled,
-        ).thenAnswer((_) async => true);
-        when(
-          mockGeolocator.checkPermission,
-        ).thenAnswer((_) async => LocationPermission.whileInUse);
+        when(mockGeolocator.isLocationServiceEnabled)
+            .thenAnswer((_) async => true);
+        when(mockGeolocator.checkPermission)
+            .thenAnswer((_) async => LocationPermission.whileInUse);
         when(
           () => mockGeolocator.getCurrentPosition(
             locationSettings: any(named: 'locationSettings'),
           ),
         ).thenAnswer((_) async => position);
-        when(
-          mockGeolocator.getLastKnownPosition,
-        ).thenAnswer((_) async => position);
-        when(
-          () => mockGeolocator.distanceBetween(any(), any(), any(), any()),
-        ).thenReturn(42);
+        when(mockGeolocator.getLastKnownPosition)
+            .thenAnswer((_) async => position);
+        when(() => mockGeolocator.distanceBetween(any(), any(), any(), any()))
+            .thenReturn(42);
 
         await tester.pumpApp(Scaffold(body: HomeMapView(collar: collar)));
         final googleMap = tester.widget<GoogleMap>(find.byType(GoogleMap));

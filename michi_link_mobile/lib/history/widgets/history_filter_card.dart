@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:michi_link_mobile/l10n/l10n.dart';
 
 class HistoryFilterCard extends StatefulWidget {
-  const HistoryFilterCard({
+  const new({
     required this.selectedDate,
     required this.onPreviousDate,
     required this.onNextDate,

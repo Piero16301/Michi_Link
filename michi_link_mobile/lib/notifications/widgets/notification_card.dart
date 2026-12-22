@@ -6,11 +6,7 @@ import 'package:michi_link_mobile/l10n/l10n.dart';
 
 /// Card widget to display an [AlertRecord] notification item
 class NotificationCard extends StatelessWidget {
-  const NotificationCard({
-    required this.alert,
-    this.showFullDate = false,
-    super.key,
-  });
+  const new({required this.alert, this.showFullDate = false, super.key});
 
   final AlertRecord alert;
   final bool showFullDate;

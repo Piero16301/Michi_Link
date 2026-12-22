@@ -9,7 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:michi_link_mobile/app/app.dart';
 
 class AppBlocObserver extends BlocObserver {
-  const AppBlocObserver();
+  const new();
 
   @override
   void onChange(BlocBase<dynamic> bloc, Change<dynamic> change) {

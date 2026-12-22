@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 class CalloutBubble extends StatelessWidget {
-  const CalloutBubble({
+  const new({
     required this.title,
     required this.colorScheme,
     required this.theme,
@@ -80,7 +80,7 @@ class CalloutBubble extends StatelessWidget {
 }
 
 class TriangleArrowPainter extends CustomPainter {
-  const TriangleArrowPainter({required this.color, required this.borderColor});
+  const new({required this.color, required this.borderColor});
 
   final Color color;
   final Color borderColor;

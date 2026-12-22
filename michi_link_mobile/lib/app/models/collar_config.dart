@@ -5,7 +5,7 @@ import 'package:equatable/equatable.dart';
 /// {@endtemplate}
 class CollarConfig extends Equatable {
   /// {@macro collar_config}
-  const CollarConfig({
+  const new({
     required this.maxDistanceM,
     required this.minBatteryPct,
     required this.requireGpsFix,
@@ -13,7 +13,7 @@ class CollarConfig extends Equatable {
   });
 
   /// Creates an instance of [CollarConfig] from a [Map]
-  factory CollarConfig.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return CollarConfig(
       maxDistanceM: (json['max_distance_m'] as num?)?.toInt() ?? 0,
       minBatteryPct: (json['min_battery_pct'] as num?)?.toInt() ?? 0,

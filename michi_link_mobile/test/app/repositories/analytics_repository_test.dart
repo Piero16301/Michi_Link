@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:michi_link_mobile/app/app.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockFirebaseAnalytics extends Mock implements FirebaseAnalytics {}
+class MockFirebaseAnalytics extends Mock implements FirebaseAnalytics;
 
 void main() {
   group('AnalyticsRepository', () {

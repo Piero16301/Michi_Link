@@ -8,7 +8,7 @@ import 'package:michi_link_mobile/collars/collars.dart';
 import 'package:michi_link_mobile/l10n/l10n.dart';
 
 class AddCollarBottomSheet extends StatefulWidget {
-  const AddCollarBottomSheet({required this.parentContext, super.key});
+  const new({required this.parentContext, super.key});
 
   final BuildContext parentContext;
 
@@ -216,16 +216,15 @@ class AddCollarBottomSheetState extends State<AddCollarBottomSheet> {
                                   .addCollar(deviceId: hwId);
 
                               Navigator.pop(context);
-                              ScaffoldMessenger.of(
-                                widget.parentContext,
-                              ).showSnackBar(
-                                SnackBar(
-                                  content: Text(
-                                    l10n.collarsLinkedSuccess(hwId),
-                                  ),
-                                  behavior: SnackBarBehavior.floating,
-                                ),
-                              );
+                              ScaffoldMessenger.of(widget.parentContext)
+                                  .showSnackBar(
+                                    SnackBar(
+                                      content: Text(
+                                        l10n.collarsLinkedSuccess(hwId),
+                                      ),
+                                      behavior: SnackBarBehavior.floating,
+                                    ),
+                                  );
                             }
                           : null,
                       label: l10n.collarsSaveAndLink,
@@ -249,7 +248,7 @@ class AddCollarBottomSheetState extends State<AddCollarBottomSheet> {
 }
 
 class _UpperCaseTextFormatter extends TextInputFormatter {
-  const _UpperCaseTextFormatter();
+  const new();
 
   @override
   TextEditingValue formatEditUpdate(

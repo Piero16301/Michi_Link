@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:michi_link_mobile/l10n/l10n.dart';
 
 class HistoryTimeRangeSlider extends StatefulWidget {
-  const HistoryTimeRangeSlider({
+  const new({
     required this.startHour,
     required this.endHour,
     required this.onRangeChanged,

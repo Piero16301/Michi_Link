@@ -1,5 +1,5 @@
 import 'package:expressive_kit/expressive_kit.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:michi_link_mobile/app/app.dart';
 
@@ -10,7 +10,8 @@ abstract class LocalStorageRepository {
   static const kUserFontFamily = '__user_font_family__';
 
   static const kCollars = '__collars__';
-  static const kSelectedCollarId = '__selected_collar_id__';
+  static const kSelectedDeviceId = '__selected_device_id__';
+  static const kDeviceId = '__device_id__';
 
   Future<void> initialize();
   void saveLanguage({required Locale language});
@@ -24,9 +25,11 @@ abstract class LocalStorageRepository {
   void saveCollars({required List<String> collars});
   List<String> getCollars();
   Stream<List<String>> getCollarsStream();
-  void saveSelectedCollarId({String? collarId});
+  void saveSelectedCollarId({String? deviceId});
   String? getSelectedCollarId();
   Stream<String?> getSelectedCollarIdStream();
+  void saveDeviceId({required String deviceId});
+  String? getDeviceId();
 }
 
 class MockLocalStorageRepository implements LocalStorageRepository {
@@ -79,7 +82,7 @@ class MockLocalStorageRepository implements LocalStorageRepository {
   }
 
   @override
-  void saveSelectedCollarId({String? collarId}) {}
+  void saveSelectedCollarId({String? deviceId}) {}
 
   @override
   String? getSelectedCollarId() {
@@ -90,10 +93,18 @@ class MockLocalStorageRepository implements LocalStorageRepository {
   Stream<String?> getSelectedCollarIdStream() {
     return const Stream.empty();
   }
+
+  @override
+  void saveDeviceId({required String deviceId}) {}
+
+  @override
+  String? getDeviceId() {
+    return 'mock-device-uuid';
+  }
 }
 
 class HiveLocalStorageRepository implements LocalStorageRepository {
-  HiveLocalStorageRepository();
+  new();
 
   static const kSettingsBoxName = '__settings__';
   static const kCollarsBoxName = '__collars__';
@@ -229,26 +240,36 @@ class HiveLocalStorageRepository implements LocalStorageRepository {
   }
 
   @override
-  void saveSelectedCollarId({String? collarId}) {
-    if (collarId == null) {
-      _propertiesBox.delete(LocalStorageRepository.kSelectedCollarId).ignore();
+  void saveSelectedCollarId({String? deviceId}) {
+    if (deviceId == null) {
+      _propertiesBox.delete(LocalStorageRepository.kSelectedDeviceId).ignore();
     } else {
       _propertiesBox
-          .put(LocalStorageRepository.kSelectedCollarId, collarId)
+          .put(LocalStorageRepository.kSelectedDeviceId, deviceId)
           .ignore();
     }
   }
 
   @override
   String? getSelectedCollarId() {
-    return _propertiesBox.get(LocalStorageRepository.kSelectedCollarId);
+    return _propertiesBox.get(LocalStorageRepository.kSelectedDeviceId);
   }
 
   @override
   Stream<String?> getSelectedCollarIdStream() async* {
     yield getSelectedCollarId();
     yield* _propertiesBox
-        .watch(key: LocalStorageRepository.kSelectedCollarId)
+        .watch(key: LocalStorageRepository.kSelectedDeviceId)
         .map((_) => getSelectedCollarId());
+  }
+
+  @override
+  void saveDeviceId({required String deviceId}) {
+    _propertiesBox.put(LocalStorageRepository.kDeviceId, deviceId).ignore();
+  }
+
+  @override
+  String? getDeviceId() {
+    return _propertiesBox.get(LocalStorageRepository.kDeviceId);
   }
 }

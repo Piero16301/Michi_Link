@@ -8,7 +8,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/pump_app.dart';
 
-class MockAppCubit extends MockCubit<AppState> implements AppCubit {}
+class MockAppCubit extends MockCubit<AppState> implements AppCubit;
 
 void main() {
   group('SuccessCollarCard', () {
@@ -17,9 +17,8 @@ void main() {
 
     setUp(() {
       appCubit = MockAppCubit();
-      when(
-        () => appCubit.state,
-      ).thenReturn(const AppState(selectedCollarId: 'COLLAR_001'));
+      when(() => appCubit.state)
+          .thenReturn(const AppState(selectedCollarId: 'COLLAR_001'));
       when(() => appCubit.stream).thenAnswer(
         (_) => Stream.value(const AppState(selectedCollarId: 'COLLAR_001')),
       );
@@ -80,14 +79,13 @@ void main() {
     testWidgets('allows selecting collar when not currently selected', (
       tester,
     ) async {
-      when(
-        () => appCubit.state,
-      ).thenReturn(const AppState(selectedCollarId: 'OTHER_COLLAR'));
+      when(() => appCubit.state)
+          .thenReturn(const AppState(selectedCollarId: 'OTHER_COLLAR'));
       when(() => appCubit.stream).thenAnswer(
         (_) => Stream.value(const AppState(selectedCollarId: 'OTHER_COLLAR')),
       );
       when(
-        () => appCubit.changeSelectedCollarId(collarId: any(named: 'collarId')),
+        () => appCubit.changeSelectedCollarId(deviceId: any(named: 'deviceId')),
       ).thenAnswer((_) async {});
 
       await tester.pumpApp(
@@ -106,9 +104,8 @@ void main() {
       await tester.tap(selectBtn);
       await tester.pumpAndSettle();
 
-      verify(
-        () => appCubit.changeSelectedCollarId(collarId: 'COLLAR_001'),
-      ).called(1);
+      verify(() => appCubit.changeSelectedCollarId(deviceId: 'COLLAR_001'))
+          .called(1);
     });
   });
 }

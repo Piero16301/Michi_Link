@@ -13,7 +13,14 @@ on:
     branches:
       - dev
     paths:
-      - 'michi_link_mobile/**'
+      - 'michi_link_mobile/lib/**'
+      - 'michi_link_mobile/assets/**'
+      - 'michi_link_mobile/android/**'
+      - 'michi_link_mobile/ios/**'
+      - 'michi_link_mobile/whatsnew/**'
+      - 'michi_link_mobile/pubspec.yaml'
+      - 'michi_link_mobile/l10n.yaml'
+      - 'michi_link_mobile/firebase.json'
       - '.github/workflows/mobile-beta.yaml'
 
 jobs:
@@ -79,10 +86,21 @@ jobs:
           flutter test --coverage
 
       - name: ✅ Check Coverage
-        uses: VeryGoodOpenSource/very_good_coverage@v3
-        with:
-          path: michi_link_mobile/coverage/lcov.info
-          min_coverage: 80
+        run: |
+          python3 -c "
+          import sys
+          hit = total = 0
+          with open('coverage/lcov.info') as f:
+              for line in f:
+                  if line.startswith('DA:'):
+                      total += 1
+                      if int(line.strip()[3:].split(',')[1]) > 0:
+                          hit += 1
+          pct = (hit / total * 100) if total else 0.0
+          print(f'Line coverage: {pct:.2f}% ({hit}/{total})')
+          if pct < 90.0:
+              sys.exit(1)
+          "
 
       - name: 📊 Codecov Badge
         uses: codecov/codecov-action@v7
@@ -138,6 +156,8 @@ jobs:
           echo "value=${MAJOR}.${MINOR}.${PATCH}" >> $GITHUB_OUTPUT
 
       - name: 🛠️ Build the application (AAB)
+        env:
+          MAPS_API_KEY: ${{ secrets.MAPS_API_KEY }}
         run: |
           flutter build appbundle --flavor production -t lib/main.dart --build-name="${{ steps.build_name.outputs.value }}" --build-number="${{ github.run_number }}"
 

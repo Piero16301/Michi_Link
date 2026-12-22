@@ -4,9 +4,9 @@ import 'package:michi_link_mobile/app/app.dart';
 import 'package:mocktail/mocktail.dart';
 
 class MockPerformanceRepositoryInternal extends Mock
-    implements PerformanceRepository {}
+    implements PerformanceRepository;
 
-class MockTrace extends Mock implements Trace {}
+class MockTrace extends Mock implements Trace;
 
 void main() {
   group('PerformanceService', () {

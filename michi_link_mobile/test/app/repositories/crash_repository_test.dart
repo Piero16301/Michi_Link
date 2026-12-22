@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:michi_link_mobile/app/app.dart';
 import 'package:mocktail/mocktail.dart';
 
-class MockFirebaseCrashlytics extends Mock implements FirebaseCrashlytics {}
+class MockFirebaseCrashlytics extends Mock implements FirebaseCrashlytics;
 
 void main() {
   group('CrashRepository', () {
@@ -22,9 +22,8 @@ void main() {
       final repo = CrashlyticsCrashRepository(crashlytics: crashlytics);
 
       when(() => crashlytics.log(any())).thenAnswer((_) async {});
-      when(
-        () => crashlytics.setCustomKey(any(), any()),
-      ).thenAnswer((_) async {});
+      when(() => crashlytics.setCustomKey(any(), any()))
+          .thenAnswer((_) async {});
       when(
         () => crashlytics.recordError(
           any<dynamic>(),

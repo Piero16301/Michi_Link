@@ -1,33 +1,43 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:expressive_kit/expressive_kit.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:michi_link_mobile/app/app.dart';
 
 abstract class DatabaseRepository {
-  Stream<CollarModel> getCollarStream({required String collarId});
+  Stream<CollarModel> getCollarStream({required String deviceId});
   void updateCollar({
-    required String collarId,
+    required String deviceId,
     required String name,
     required CatBreed breed,
   });
   void updateCollarConfig({
-    required String collarId,
+    required String deviceId,
     required CollarConfig config,
   });
-  Stream<List<AlertRecord>> getAlertRecordsStream({required String collarId});
+  Stream<List<AlertRecord>> getAlertRecordsStream({required String deviceId});
   Stream<List<HistoryRecord>> getHistoryRecordsStream({
-    required String collarId,
+    required String deviceId,
     required DateTime start,
     required DateTime end,
+  });
+  void updateDeviceSettings({
+    required String deviceId,
+    String? token,
+    AppDeviceInfo? deviceInfo,
+    Locale? language,
+    String? collarToModify,
+    List<String>? enabledCollars,
   });
 }
 
 class MockDatabaseRepository implements DatabaseRepository {
   @override
-  Stream<CollarModel> getCollarStream({required String collarId}) {
+  Stream<CollarModel> getCollarStream({required String deviceId}) {
     return Stream.value(
       CollarModel(
-        deviceId: collarId,
+        deviceId: deviceId,
         name: 'Collar 1',
         isOnline: true,
         hasActiveAlert: true,
@@ -62,19 +72,19 @@ class MockDatabaseRepository implements DatabaseRepository {
 
   @override
   void updateCollar({
-    required String collarId,
+    required String deviceId,
     required String name,
     required CatBreed breed,
   }) {}
 
   @override
   void updateCollarConfig({
-    required String collarId,
+    required String deviceId,
     required CollarConfig config,
   }) {}
 
   @override
-  Stream<List<AlertRecord>> getAlertRecordsStream({required String collarId}) {
+  Stream<List<AlertRecord>> getAlertRecordsStream({required String deviceId}) {
     return Stream.value([
       AlertRecord(
         id: '1',
@@ -97,7 +107,7 @@ class MockDatabaseRepository implements DatabaseRepository {
 
   @override
   Stream<List<HistoryRecord>> getHistoryRecordsStream({
-    required String collarId,
+    required String deviceId,
     required DateTime start,
     required DateTime end,
   }) {
@@ -142,19 +152,32 @@ class MockDatabaseRepository implements DatabaseRepository {
       ),
     ]);
   }
+
+  @override
+  void updateDeviceSettings({
+    required String deviceId,
+    String? token,
+    AppDeviceInfo? deviceInfo,
+    Locale? language,
+    String? collarToModify,
+    List<String>? enabledCollars,
+  }) {}
 }
 
 class FirestoreDatabaseRepository implements DatabaseRepository {
-  FirestoreDatabaseRepository({FirebaseFirestore? firestore})
+  new({FirebaseFirestore? firestore})
     : _firestore = firestore ?? FirebaseFirestore.instance;
 
   final FirebaseFirestore _firestore;
 
+  DocumentReference<Map<String, dynamic>> _collarDoc(String deviceId) =>
+      _firestore.collection('collars').doc(deviceId.trim());
+
   @override
-  Stream<CollarModel> getCollarStream({required String collarId}) {
-    return _firestore
-        .collection('collars')
-        .doc(collarId)
+  Stream<CollarModel> getCollarStream({required String deviceId}) {
+    final trimmedId = deviceId.trim();
+    if (trimmedId.isEmpty) return const Stream.empty();
+    return _collarDoc(trimmedId)
         .snapshots()
         .where((snapshot) => snapshot.exists && snapshot.data() != null)
         .map((snapshot) => CollarModel.fromJson(snapshot.data()!));
@@ -162,35 +185,32 @@ class FirestoreDatabaseRepository implements DatabaseRepository {
 
   @override
   void updateCollar({
-    required String collarId,
+    required String deviceId,
     required String name,
     required CatBreed breed,
   }) {
+    final trimmedId = deviceId.trim();
+    if (trimmedId.isEmpty) return;
     unawaited(
-      _firestore.collection('collars').doc(collarId).update({
-        'name': name,
-        'breed': breed.name,
-      }),
+      _collarDoc(trimmedId).update({'name': name.trim(), 'breed': breed.name}),
     );
   }
 
   @override
   void updateCollarConfig({
-    required String collarId,
+    required String deviceId,
     required CollarConfig config,
   }) {
-    unawaited(
-      _firestore.collection('collars').doc(collarId).update({
-        'config': config.toJson(),
-      }),
-    );
+    final trimmedId = deviceId.trim();
+    if (trimmedId.isEmpty) return;
+    unawaited(_collarDoc(trimmedId).update({'config': config.toJson()}));
   }
 
   @override
-  Stream<List<AlertRecord>> getAlertRecordsStream({required String collarId}) {
-    return _firestore
-        .collection('collars')
-        .doc(collarId)
+  Stream<List<AlertRecord>> getAlertRecordsStream({required String deviceId}) {
+    final trimmedId = deviceId.trim();
+    if (trimmedId.isEmpty) return Stream.value(const []);
+    return _collarDoc(trimmedId)
         .collection('alerts')
         .orderBy('timestamp', descending: true)
         .snapshots()
@@ -203,13 +223,13 @@ class FirestoreDatabaseRepository implements DatabaseRepository {
 
   @override
   Stream<List<HistoryRecord>> getHistoryRecordsStream({
-    required String collarId,
+    required String deviceId,
     required DateTime start,
     required DateTime end,
   }) {
-    return _firestore
-        .collection('collars')
-        .doc(collarId)
+    final trimmedId = deviceId.trim();
+    if (trimmedId.isEmpty) return Stream.value(const []);
+    return _collarDoc(trimmedId)
         .collection('history')
         .where('timestamp', isGreaterThanOrEqualTo: Timestamp.fromDate(start))
         .where('timestamp', isLessThanOrEqualTo: Timestamp.fromDate(end))
@@ -220,5 +240,66 @@ class FirestoreDatabaseRepository implements DatabaseRepository {
               .map((doc) => HistoryRecord.fromJson(doc.data(), id: doc.id))
               .toList(),
         );
+  }
+
+  @override
+  void updateDeviceSettings({
+    required String deviceId,
+    String? token,
+    AppDeviceInfo? deviceInfo,
+    Locale? language,
+    String? collarToModify,
+    List<String>? enabledCollars,
+  }) {
+    final trimmedId = deviceId.trim();
+    if (trimmedId.isEmpty) return;
+
+    final trimmedToken = token?.trim();
+    final trimmedCollar = collarToModify?.trim();
+    final data = <String, dynamic>{
+      if (deviceInfo != null) ...{
+        'id': trimmedId,
+        'lastOpenAt': FieldValue.serverTimestamp(),
+        'deviceInfo': deviceInfo.toJson(),
+      },
+      if (trimmedToken != null && trimmedToken.isNotEmpty)
+        'fcmFid': trimmedToken,
+      if (language != null) 'language': language.languageCode,
+    };
+
+    if (data.isNotEmpty) {
+      unawaited(
+        _firestore
+            .collection(AppVariables.devicesCollection)
+            .doc(trimmedId)
+            .set(data, SetOptions(merge: true)),
+      );
+    }
+
+    if (trimmedCollar != null &&
+        trimmedCollar.isNotEmpty &&
+        enabledCollars != null) {
+      unawaited(
+        _firestore
+            .collection(AppVariables.devicesCollection)
+            .doc(trimmedId)
+            .set({
+              'enabledCollars': enabledCollars.contains(trimmedCollar)
+                  ? FieldValue.arrayRemove([trimmedCollar])
+                  : FieldValue.arrayUnion([trimmedCollar]),
+            }, SetOptions(merge: true)),
+      );
+    } else if (collarToModify == null &&
+        enabledCollars != null &&
+        enabledCollars.isNotEmpty) {
+      unawaited(
+        _firestore
+            .collection(AppVariables.devicesCollection)
+            .doc(trimmedId)
+            .set({
+              'enabledCollars': FieldValue.arrayUnion(enabledCollars),
+            }, SetOptions(merge: true)),
+      );
+    }
   }
 }

@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:michi_link_mobile/l10n/l10n.dart';
 
 class HomeMapControls extends StatelessWidget {
-  const HomeMapControls({
+  const new({
     required this.topPadding,
     required this.bearingNotifier,
     required this.onZoomIn,

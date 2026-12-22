@@ -8,8 +8,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/pump_app.dart';
 
-class MockCollarsCubit extends MockCubit<CollarsState>
-    implements CollarsCubit {}
+class MockCollarsCubit extends MockCubit<CollarsState> implements CollarsCubit;
 
 void main() {
   setUpAll(() {
@@ -68,7 +67,7 @@ void main() {
 
       verify(
         () => collarsCubit.updateCollar(
-          collarId: 'COLLAR_TEST_1234',
+          deviceId: 'COLLAR_TEST_1234',
           name: 'Michi New Name',
           breed: CatBreed.siamese,
         ),

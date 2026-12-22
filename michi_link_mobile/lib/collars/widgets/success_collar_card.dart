@@ -9,11 +9,7 @@ import 'package:michi_link_mobile/app/app.dart';
 import 'package:michi_link_mobile/l10n/l10n.dart';
 
 class SuccessCollarCard extends StatelessWidget {
-  const SuccessCollarCard({
-    required this.collar,
-    required this.onEdit,
-    super.key,
-  });
+  const new({required this.collar, required this.onEdit, super.key});
 
   final CollarModel collar;
   final VoidCallback onEdit;
@@ -201,7 +197,7 @@ class SuccessCollarCard extends StatelessWidget {
                           ),
                           onPressed: () {
                             context.read<AppCubit>().changeSelectedCollarId(
-                              collarId: collar.deviceId,
+                              deviceId: collar.deviceId,
                             );
                           },
                         ),
@@ -235,7 +231,7 @@ class SuccessCollarCard extends StatelessWidget {
                         onPressed: () => unawaited(
                           context.pushNamed(
                             AppRoute.history.name,
-                            pathParameters: {'collarId': collar.deviceId},
+                            pathParameters: {'deviceId': collar.deviceId},
                           ),
                         ),
                       ),
@@ -253,7 +249,7 @@ class SuccessCollarCard extends StatelessWidget {
                         onPressed: () => unawaited(
                           context.pushNamed(
                             AppRoute.notifications.name,
-                            pathParameters: {'collarId': collar.deviceId},
+                            pathParameters: {'deviceId': collar.deviceId},
                           ),
                         ),
                       ),

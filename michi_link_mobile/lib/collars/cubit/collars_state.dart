@@ -1,7 +1,7 @@
 part of 'collars_cubit.dart';
 
 class CollarsState extends Equatable {
-  const CollarsState({this.collars = const <String>[]});
+  const new({this.collars = const <String>[]});
 
   final List<String> collars;
 

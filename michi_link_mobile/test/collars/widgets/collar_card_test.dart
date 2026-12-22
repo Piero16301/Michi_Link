@@ -10,9 +10,9 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../helpers/pump_app.dart';
 
-class MockDatabaseService extends Mock implements DatabaseService {}
+class MockDatabaseService extends Mock implements DatabaseService;
 
-class MockAppCubit extends MockCubit<AppState> implements AppCubit {}
+class MockAppCubit extends MockCubit<AppState> implements AppCubit;
 
 void main() {
   group('CollarCard', () {
@@ -27,7 +27,7 @@ void main() {
 
       when(() => appCubit.state).thenReturn(const AppState());
       when(
-        () => databaseService.getCollarStream(collarId: any(named: 'collarId')),
+        () => databaseService.getCollarStream(deviceId: any(named: 'deviceId')),
       ).thenAnswer((_) => streamController.stream);
 
       if (getIt.isRegistered<DatabaseService>()) {
@@ -39,7 +39,7 @@ void main() {
     tearDown(() async {
       await streamController.close();
       if (getIt.isRegistered<DatabaseService>()) {
-        getIt.unregister<DatabaseService>();
+        await getIt.unregister<DatabaseService>();
       }
     });
 
@@ -49,7 +49,7 @@ void main() {
       await tester.pumpApp(
         BlocProvider<AppCubit>.value(
           value: appCubit,
-          child: const Scaffold(body: CollarCard(collarId: 'COLLAR_TEST')),
+          child: const Scaffold(body: CollarCard(deviceId: 'COLLAR_TEST')),
         ),
       );
 
@@ -64,7 +64,7 @@ void main() {
           value: appCubit,
           child: const Scaffold(
             body: SingleChildScrollView(
-              child: CollarCard(collarId: 'COLLAR_TEST'),
+              child: CollarCard(deviceId: 'COLLAR_TEST'),
             ),
           ),
         ),
@@ -87,7 +87,7 @@ void main() {
       await tester.pumpApp(
         BlocProvider<AppCubit>.value(
           value: appCubit,
-          child: const Scaffold(body: CollarCard(collarId: 'COLLAR_TEST')),
+          child: const Scaffold(body: CollarCard(deviceId: 'COLLAR_TEST')),
         ),
       );
 

@@ -5,21 +5,21 @@ import 'dart:io';
 
 import 'package:firebase_performance/firebase_performance.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:michi_link_mobile/app/app.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
-class MockPerformanceService extends Mock implements PerformanceService {}
+class MockPerformanceService extends Mock implements PerformanceService;
 
-class MockPerformanceTrace extends Mock implements Trace {}
+class MockPerformanceTrace extends Mock implements Trace;
 
 class FakePathProviderPlatform extends Fake
     with MockPlatformInterfaceMixin
     implements PathProviderPlatform {
-  FakePathProviderPlatform(this.path);
+  new(this.path);
   final String path;
 
   @override
@@ -55,7 +55,7 @@ void main() {
       expect(() => repo.saveBaseColor(baseColor: Colors.red), returnsNormally);
       expect(() => repo.saveFontFamily(fontFamily: 'Inter'), returnsNormally);
       expect(() => repo.saveCollars(collars: ['1']), returnsNormally);
-      expect(() => repo.saveSelectedCollarId(collarId: '1'), returnsNormally);
+      expect(() => repo.saveSelectedCollarId(deviceId: '1'), returnsNormally);
     });
 
     group('HiveLocalStorageRepository', () {
@@ -164,7 +164,7 @@ void main() {
         () async {
           expect(repo.getSelectedCollarId(), isNull);
 
-          repo.saveSelectedCollarId(collarId: 'COLLAR_SELECT');
+          repo.saveSelectedCollarId(deviceId: 'COLLAR_SELECT');
           await Future<void>.delayed(Duration.zero);
           expect(repo.getSelectedCollarId(), 'COLLAR_SELECT');
 
@@ -183,7 +183,7 @@ void main() {
           );
 
           await Future<void>.delayed(const Duration(milliseconds: 20));
-          repo.saveSelectedCollarId(collarId: 'COLLAR_99');
+          repo.saveSelectedCollarId(deviceId: 'COLLAR_99');
           await Future<void>.delayed(const Duration(milliseconds: 50));
         },
       );

@@ -7,7 +7,7 @@ import 'package:michi_link_mobile/app/app.dart';
 /// {@endtemplate}
 class CollarLastAlert extends Equatable {
   /// {@macro collar_last_alert}
-  const CollarLastAlert({
+  const new({
     required this.severity,
     required this.type,
     required this.timestamp,
@@ -15,7 +15,7 @@ class CollarLastAlert extends Equatable {
   });
 
   /// Creates an instance of [CollarLastAlert] from a [Map]
-  factory CollarLastAlert.fromJson(Map<String, dynamic> json) {
+  factory fromJson(Map<String, dynamic> json) {
     return CollarLastAlert(
       severity: AlertSeverity.fromString(json['severity'] as String?),
       type: AlertType.fromString(json['type'] as String?),

@@ -6,7 +6,7 @@ import 'package:michi_link_mobile/app/app.dart';
 import 'package:michi_link_mobile/l10n/l10n.dart';
 
 class AppView extends StatefulWidget {
-  const AppView({super.key});
+  const new({super.key});
 
   @override
   State<AppView> createState() => _AppViewState();
@@ -44,7 +44,7 @@ class _AppViewState extends State<AppView> {
           },
           localizationsDelegates: const [
             AppLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
             ...ExpressiveLocalizations.localizationsDelegates,
           ],
           supportedLocales: ExpressiveLanguages.supportedLocales,
